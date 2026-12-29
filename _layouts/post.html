@@ -1,0 +1,9 @@
+---
+layout: default
+---
+{% include article.html item=page body=content %}
+{% assign share_url = page.url | absolute_url | url_encode %}
+<div class="share"><ul>
+  <li><a href="https://twitter.com/intent/tweet?url={{ share_url }}&amp;text={{ page.title | url_encode }}"><img src="{{ '/images/social/twitter.png' | relative_url }}" alt="Share on X"></a></li>
+  <li><a href="https://www.facebook.com/sharer.php?u={{ share_url }}"><img src="{{ '/images/social/facebook.png' | relative_url }}" alt="Share on Facebook"></a></li>
+</ul></div>

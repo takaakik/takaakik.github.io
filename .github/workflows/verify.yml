@@ -1,0 +1,36 @@
+name: Verify GIGO
+"on":
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      migration:
+        description: Check the original 36-post snapshot as well
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      BUNDLE_FROZEN: "true"
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+          bundler: '4.1.4'
+          bundler-cache: true
+      - name: Build and verify
+        run: |
+          if [[ "${{ inputs.migration }}" == "true" ]]; then
+            tools/check --migration
+          else
+            tools/check
+          fi

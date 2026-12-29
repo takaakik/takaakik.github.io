@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+if [[ "$(uname -s)" == Darwin ]] && command -v brew >/dev/null && [[ -z "${CI:-}" ]]; then
+  prefix="$(brew --prefix ruby@3.3)"
+  export PATH="$prefix/bin:$PATH"
+fi
+export BUNDLE_FROZEN=true JEKYLL_ENV=production TZ=Asia/Tokyo
+exec bundle exec ruby tools/check.rb "$@"

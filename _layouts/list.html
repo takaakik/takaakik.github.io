@@ -1,0 +1,19 @@
+---
+layout: default
+---
+{% assign entries = paginator.posts | default: site.posts %}
+{% for post in entries limit:site.paginate %}
+  {% include article.html item=post body=post.content list=true %}
+{% endfor %}
+<nav id="pagenavi">
+  {% if paginator.previous_page %}
+    {% assign prev = paginator.previous_page_path %}
+    {% if paginator.previous_page == 1 %}{% assign prev = '/' %}{% endif %}
+    <a href="{{ prev | relative_url }}" class="prev">Previous</a>
+  {% endif %}
+  {% if paginator.next_page %}
+    <a href="{{ paginator.next_page_path | relative_url }}" class="next">Next</a>
+  {% elsif paginator == nil and site.posts.size > site.paginate %}
+    <a href="{{ site.paginate_path | replace: ':num', '2' | relative_url }}" class="next">Next</a>
+  {% endif %}
+</nav>

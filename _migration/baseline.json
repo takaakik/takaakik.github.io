@@ -1,0 +1,969 @@
+{
+  "commit": "80982d2895328aa15e007e1959400ac5e4782040",
+  "tag": "backup/octopress-80982d2",
+  "code_hash_input": "UTF-8 textContent of td.code pre code, HTML entities decoded once, whitespace preserved, index starts at 1 per path",
+  "image_hash_input": "raw file bytes",
+  "posts": [
+    {
+      "path": "/blog/2014/06/12/ios-programming-the-big-nerd-ranch-guide-in-swift/",
+      "url": "http://takaakik.github.io/blog/2014/06/12/ios-programming-the-big-nerd-ranch-guide-in-swift/",
+      "title": "iOS Programming: The Big Nerd Ranch Guide in Swift",
+      "published_at": "2014-06-12T18:42:33+09:00",
+      "blocks": [
+        {
+          "index": 1,
+          "html_class": "objective-c",
+          "content": "class AppDelegate: UIResponder, UIApplicationDelegate {\n\nvar window: UIWindow?\n\nfunc application(application: UIApplication, didFinishLaunchingWithOptions launchOptions: NSDictionary?) -> Bool {\n    self.window = UIWindow(frame: UIScreen.mainScreen().bounds)\n    // Override point for customization after application launch.\n\n    var appBundle = NSBundle.mainBundle()\n    var controller: QuizViewController = QuizViewController(nibName: \"QuizViewController\", bundle: appBundle)\n    self.window!.rootViewController = controller\n\n    self.window!.backgroundColor = UIColor.whiteColor()\n    self.window!.makeKeyAndVisible()\n    return true\n}\n",
+          "sha256": "121b15798f20dbce7b4e2855663a99da8789ece2d3b2f4c1fbfa2d536f306d98"
+        },
+        {
+          "index": 2,
+          "html_class": "objective-c",
+          "content": "import UIKit\n\nclass QuizViewController: UIViewController {\n\n    var currentQuestionIndex = 0\n    var questions = [0: \"From what awamori is made?\", 1: \"What is 7+8?\", 2: \"What is the capital of Hyogo?\",]\n    var answers = [0: \"Sugar canes\", 1: \"15\", 2: \"Kobe\",]\n\n    @IBOutlet var questionLabel: UILabel\n    @IBOutlet var answerLabel: UILabel\n\n-- snip --\n\n    @IBAction func showQuestion(AnyObject) {\n        // Step to the next question\n        currentQuestionIndex++\n\n        // Am I past the last question?\n        if (currentQuestionIndex == questions.count) {\n            // Go back to the first question\n            currentQuestionIndex = 0;\n        }\n\n        // Get the string at that index in the question array\n        var question = questions[currentQuestionIndex]\n\n        // Display the string in the question label\n        questionLabel.text = question\n\n        // Reset th answer label\n        answerLabel.text = \"???\"\n    }\n\n    @IBAction func showAnswer(AnyObject) {\n        // What is the answer to the current question?\n        var answer = answers[currentQuestionIndex]\n\n        // Display it in the answer label\n        answerLabel.text = answer;\n    }\n}\n",
+          "sha256": "3b3204aa05533cb2674b7e18da4b01a109a5ac03efd08429fcef35dd2fc9eadd"
+        }
+      ]
+    },
+    {
+      "path": "/blog/2014/06/13/chapter-2-objective-c-in-swift-part1/",
+      "url": "http://takaakik.github.io/blog/2014/06/13/chapter-2-objective-c-in-swift-part1/",
+      "title": "Chapter 2: Objective-C in Swift Part1",
+      "published_at": "2014-06-13T17:23:35+09:00",
+      "blocks": [
+        {
+          "index": 1,
+          "html_class": "objective-c",
+          "content": "#import <Foundation/Foundation.h>\n\nint main(int argc, const char * argv[]) {\n    @autoreleasepool {\n        NSMutableArray *items = [[NSMutableArray alloc] init];\n\n        [items addObject:@\"One\"];\n        [items addObject:@\"Two\"];\n        [items addObject:@\"Three\"];\n\n        [items insertObject:@\"Zero\" atIndex:0];\n\n        for (NSString *item in items) {\n            NSLog(@\"%@\", item);\n        }\n\n        items = nil;\n    }\n    return 0;\n}\n",
+          "sha256": "8940a76acf9e8d293f071c45ebc0f13d42bcd13c90412e2900963dfda1f0fa6c"
+        },
+        {
+          "index": 2,
+          "html_class": "objective-c",
+          "content": "import Foundation\n\nvar items = String[]()\n\nitems.append(\"One\");\nitems.append(\"Two\");\nitems.append(\"Three\");\n\nitems.insert(\"Zero\", atIndex:0);\n\nfor item in items{\n    println(item);\n}\n",
+          "sha256": "b1b72f090d7eb48e4062a782d78f4d039de605e33341cdbaaa265f12b9e7440c"
+        }
+      ]
+    },
+    {
+      "path": "/blog/2014/06/13/chapter-2-objective-c-in-swift-part2/",
+      "url": "http://takaakik.github.io/blog/2014/06/13/chapter-2-objective-c-in-swift-part2/",
+      "title": "Chapter 2: Objective-C in Swift Part2",
+      "published_at": "2014-06-13T17:31:30+09:00",
+      "blocks": [
+        {
+          "index": 1,
+          "html_class": "objective-c",
+          "content": "import Cocoa\n\nclass SwiftBNRItem: NSObject {\n    var itemName: String\n    var serialNumber: String\n    var valueInDollars: Integer\n    var createDate: NSDate\n\n    // Designated initializer for SwiftBNRItem\n    init(name: String = \"Item\", value: Integer = 0, sNumber: String = \"\")\n    {\n        itemName = name\n        serialNumber = sNumber\n        valueInDollars = value\n        createDate = NSDate.date()\n\n        super.init()\n    }\n\n    override var description: String!\n    {\n        get\n        {\n            return \"\\(self.itemName) (\\(self.serialNumber)) : Worth $\\(self.valueInDollars), recorded on \\(self.createDate)\"\n        }\n    }\n}\n",
+          "sha256": "d66f16fd3d34fbd42fe17cbeef98badd4a73f4f04742b43bd8df0a34af27b8ab"
+        }
+      ]
+    },
+    {
+      "path": "/blog/2014/06/13/chapter-2-objective-c-in-swift-part3/",
+      "url": "http://takaakik.github.io/blog/2014/06/13/chapter-2-objective-c-in-swift-part3/",
+      "title": "Chapter 2: Objective-C in Swift Part3",
+      "published_at": "2014-06-13T17:45:48+09:00",
+      "blocks": [
+        {
+          "index": 1,
+          "html_class": "objective-c",
+          "content": "#import <Foundation/Foundation.h>\n#import \"BNRItem.h\"\n\nint main(int argc, const char * argv[]) {\n    @autoreleasepool {\n        BNRItem *item = [[BNRItem alloc] initWithItemName:@\"Red Sofa\"\n                                           valueInDollars:100\n                                             serialNumber:@\"A1B2C\"];\n        NSLog(@\"%@\", item);\n\n        BNRItem *itemWithName = [[BNRItem alloc] initWithItemName:@\"Blue Sofe\"];\n        NSLog(@\"%@\", itemWithName);\n\n        BNRItem *itemWithNoName = [[BNRItem alloc] init];\n        NSLog(@\"%@\", itemWithNoName);\n\n        items = nil;\n    }\n    return 0;\n}\n",
+          "sha256": "410102a958b2d6e9158d3f1b2718eb2c9fb46c02cf23fe0a37860356e5868c80"
+        },
+        {
+          "index": 2,
+          "html_class": "objective-c",
+          "content": "import Foundation\n\nvar item = SwiftBNRItem(name: \"Blue Sofa\", value: 200, sNumber: \"D3E4F\");\nprintln(\"\\(item.description)\")\n\nvar itemWithName = SwiftBNRItem(name: \"Yellow Sofa\");\nprintln(\"\\(itemWithName.description)\")\n\nvar itemWithNoName = SwiftBNRItem();\nprintln(\"\\(itemWithNoName.description)\")\n",
+          "sha256": "13466c18ca6cdeafe20a24d295f48af6d5e6a34f227985316075e32d453341a0"
+        }
+      ]
+    },
+    {
+      "path": "/blog/2014/06/13/chapter-2-objective-c-in-swift-part4/",
+      "url": "http://takaakik.github.io/blog/2014/06/13/chapter-2-objective-c-in-swift-part4/",
+      "title": "Chapter 2: Objective-C in Swift Part4",
+      "published_at": "2014-06-13T17:56:38+09:00",
+      "blocks": [
+        {
+          "index": 1,
+          "html_class": "objective-c",
+          "content": "extension String {\n    subscript (i: Int) -> String {\n        return String(Array(self)[i])\n    }\n}\n\nclass SwiftBNRItem: NSObject {\n-- snip --\n    var newItem: SwiftBNRItem? = nil\n\n    class func randomItem() -> SwiftBNRItem\n    {\n        // not really immutable\n        // it's swift feature\n        // see\n        // https://developer.apple.com/library/prerelease/ios/documentation/swift/conceptual/swift_programming_language/CollectionTypes.html\n        let ramdomAdjectiveList = [\"Fluffy\", \"Rusty\", \"Shiny\"];\n        let ramdomNounList = [\"Bear\", \"Spork\", \"Mac\"];\n\n        let adjectiveIndex = Int(arc4random_uniform(UInt32(ramdomAdjectiveList.count)))\n        let nounIndex = Int(arc4random_uniform(UInt32(ramdomNounList.count)))\n\n        let randomName = ramdomAdjectiveList[adjectiveIndex] + ramdomNounList[nounIndex]\n\n        let randomValue = arc4random() % 100;\n\n        let upperCaseAlphabet: String = \"ABCDEFGHIJKLMNOPQRSTUVWXYZ\"\n        let randomSerialNumber = String(arc4random_uniform(10)) + String(upperCaseAlphabet[Int(arc4random_uniform(26))]) + String(arc4random_uniform(10)) + String(upperCaseAlphabet[Int(arc4random_uniform(26))]) + String(arc4random_uniform(10))\n\n        let newItem = SwiftBNRItem(name: randomName, value: randomValue, sNumber: randomSerialNumber);\n\n        return newItem\n    }\n",
+          "sha256": "067f7275dc12cd7e9c356b3728d760e178f890845bb4f2f6f9e2b47055a1b5a2"
+        },
+        {
+          "index": 2,
+          "html_class": "objective-c",
+          "content": "'A' + arc4random() % 26\n",
+          "sha256": "e4e5d1a5b486ccefe857e4f6f2eaf483f814705dd6139bbda460b51102c83134"
+        }
+      ]
+    },
+    {
+      "path": "/blog/2014/06/13/chapter-2-objective-c-in-swift-part5/",
+      "url": "http://takaakik.github.io/blog/2014/06/13/chapter-2-objective-c-in-swift-part5/",
+      "title": "Chapter 2: Objective-C in Swift Part5",
+      "published_at": "2014-06-13T18:13:22+09:00",
+      "blocks": []
+    },
+    {
+      "path": "/blog/2014/06/17/chapter-3-objective-c-in-swift-part1/",
+      "url": "http://takaakik.github.io/blog/2014/06/17/chapter-3-objective-c-in-swift-part1/",
+      "title": "Chapter 3: Objective-C in Swift Part1",
+      "published_at": "2014-06-17T13:28:03+09:00",
+      "blocks": [
+        {
+          "index": 1,
+          "html_class": "objective-c",
+          "content": "SwiftBNRItem.swift\nclass SwiftBNRItem: NSObject {\n-- snip --\n    var containedItem: SwiftBNRItem?\n    weak var container: SwiftBNRItem?\n\n-- snip --\n\n    // Designated initializer for SwiftBNRItem\n    init(name: String = \"Item\", value: Integer = 0, sNumber: String = \"\")\n    {\n        itemName = name\n        serialNumber = sNumber\n        valueInDollars = value\n        createDate = NSDate.date()\n        containedItem = nil\n        container = nil\n\n        super.init()\n    }\n\n\n-- snip -\n    deinit\n    {\n        println(\"Destroyed: \\(self.description)\")\n    }\n",
+          "sha256": "f65fa54d21bc2aad6214aac0a59bfee4481b80ef37788a235fc727f53734c0dd"
+        },
+        {
+          "index": 2,
+          "html_class": "objective-c",
+          "content": "var backpack: SwiftBNRItem?\nbackpack = SwiftBNRItem(name: \"Backpack\")\nitems.append(backpack!);\n\nvar calculator: SwiftBNRItem?\ncalculator = SwiftBNRItem(name: \"Calculator\");\nitems.append(calculator!);\n\nbackpack!.containedItem = calculator;\ncalculator!.container = backpack;\n\nbackpack = nil\ncalculator = nil\n\nfor item in items {\n    println(\"\\(item.description)\")\n}\n\nprintln(\"Setting items to nil...\")\nitems.removeAll()\n",
+          "sha256": "2da189706e7139a5f58f76eeec284a6a0e6ae4b8fec3d4b412d7aad5e0ade1d5"
+        },
+        {
+          "index": 3,
+          "html_class": "objective-c",
+          "content": "Backpack () : Worth $0, recorded on 2014-06-17 04:25:39 +0000\nCalculator () : Worth $0, recorded on 2014-06-17 04:25:39 +0000\nSetting items to nil...\nProgram ended with exit code: 0\n",
+          "sha256": "bc45d781617f3a6eb22f1ae74b10ca88d6e901c0069bc8153d453e4365af96b2"
+        },
+        {
+          "index": 4,
+          "html_class": "objective-c",
+          "content": "Backpack () : Worth $0, recorded on 2014-06-17 04:33:39 +0000\nCalculator () : Worth $0, recorded on 2014-06-17 04:33:39 +0000\nSetting items to nil...\nDestroyed: Backpack () : Worth $0, recorded on 2014-06-17 04:33:39 +0000\nDestroyed: Calculator () : Worth $0, recorded on 2014-06-17 04:33:39 +0000\nProgram ended with exit code: 0\n",
+          "sha256": "db62a09a8011117a7b8488ceb609e38dcb3995a9601119c28ea10ceeca4839b6"
+        }
+      ]
+    },
+    {
+      "path": "/blog/2014/06/17/chapter-4-views-and-the-view-hierarchy-part1/",
+      "url": "http://takaakik.github.io/blog/2014/06/17/chapter-4-views-and-the-view-hierarchy-part1/",
+      "title": "Chapter 4: Views and the View Hierarchy Part1",
+      "published_at": "2014-06-17T17:23:06+09:00",
+      "blocks": [
+        {
+          "index": 1,
+          "html_class": "objective-c",
+          "content": "class AppDelegate: UIResponder, UIApplicationDelegate {\n\n    var window: UIWindow?\n\n\n    func application(application: UIApplication, didFinishLaunchingWithOptions launchOptions: NSDictionary?) -> Bool {\n        self.window = UIWindow(frame: UIScreen.mainScreen().bounds)\n\n        var firstFrame: CGRect  = CGRectMake(160, 240, 100, 150)\n        var firstView: SwiftBNRHypnosisView = SwiftBNRHypnosisView(frame: firstFrame)\n        firstView.backgroundColor = UIColor.redColor()\n\n        self.window!.addSubview(firstView)\n\n        var secondFrame: CGRect  = CGRectMake(20, 30, 50, 50)\n        var secondView: SwiftBNRHypnosisView = SwiftBNRHypnosisView(frame: secondFrame)\n        secondView.backgroundColor = UIColor.blueColor()\n\n        //self.window!.addSubview(secondView)\n        firstView.addSubview(secondView)\n\n        self.window!.backgroundColor = UIColor.whiteColor()\n        self.window!.makeKeyAndVisible()\n        return true\n    }\n",
+          "sha256": "1a0f12018c02a3c8a5067f8c5b00311edf0122177f54fe0e161b96dea30e9a03"
+        }
+      ]
+    },
+    {
+      "path": "/blog/2014/06/17/stop-over-strong-and-weak-reference-in-php/",
+      "url": "http://takaakik.github.io/blog/2014/06/17/stop-over-strong-and-weak-reference-in-php/",
+      "title": "Stop Over: Strong and Weak Reference in PHP",
+      "published_at": "2014-06-17T13:45:11+09:00",
+      "blocks": [
+        {
+          "index": 1,
+          "html_class": "php",
+          "content": "<?php\nclass PHPBNRItem {\n    var $name;\n\n    var $containedItem;\n    var $container;\n\n    function __construct($name = \"\") {\n        $this->name = $name;\n        echo \"Constructing \" . $this->name . \"\\n\";\n    }\n\n    public function __destruct() {\n        echo \"Destroying \" . $this->name . \"\\n\";\n    }\n}\n\n$items = array();\n\n$backpack = new PHPBNRItem(\"Backpack\");\n$items[] =& $backpack;\n\n$calculator = new PHPBNRItem(\"Calculator\");\n$items[] =& $calculator;\n\n$backpack->containedItem =& $calculator;\n$calculator->container =& $backpack;\n\necho '<pre>';\nvar_dump($backpack);\necho '</pre>';\n\nunset($items);\n?>\n",
+          "sha256": "3c6b2f3e55595c655c10e27748048b4e333da61af20b656522b8c8596279d3b7"
+        },
+        {
+          "index": 2,
+          "html_class": "php",
+          "content": "Constructing Backpack\nConstructing Calculator\nobject(PHPBNRItem)#1 (3) {\n  [\"name\"]=>\n  string(8) \"Backpack\"\n  [\"containedItem\"]=>\n  &object(PHPBNRItem)#2 (3) {\n    [\"name\"]=>\n    string(10) \"Calculator\"\n    [\"containedItem\"]=>\n    NULL\n    [\"container\"]=>\n    *RECURSION*\n  }\n  [\"container\"]=>\n  NULL\n}\nDestroying Backpack\nDestroying Calculator\n",
+          "sha256": "b1aa9a72d28e30dc7e98cf713c7783e72b72540a662e50fb7df678e7ca0856d1"
+        }
+      ]
+    },
+    {
+      "path": "/blog/2014/06/18/chapter-4-views-and-the-view-hierarchy-part2/",
+      "url": "http://takaakik.github.io/blog/2014/06/18/chapter-4-views-and-the-view-hierarchy-part2/",
+      "title": "Chapter 4: Views and the View Hierarchy Part2",
+      "published_at": "2014-06-18T12:43:52+09:00",
+      "blocks": [
+        {
+          "index": 1,
+          "html_class": "objective-c",
+          "content": "import UIKit\n\nclass SwiftBNRHypnosisView: UIView {\n\n    init(frame: CGRect) {\n        super.init(frame: frame)\n        self.backgroundColor = UIColor.clearColor()\n    }\n\n    // Only override drawRect: if you perform custom drawing.\n    // An empty implementation adversely affects performance during animation.\n    override func drawRect(rect: CGRect)\n    {\n        let bounds: CGRect = self.bounds\n        var center = CGPoint()\n        center.x = bounds.origin.x + bounds.size.width / 2.0\n        center.y = bounds.origin.y + bounds.size.height / 2.0\n\n        let maxRadius = CGFloat(hypot(Double(bounds.size.width), Double(bounds.size.height)) / 2.0)\n        var path: UIBezierPath = UIBezierPath()\n\n        for (var currentRadius = maxRadius; currentRadius > 0; currentRadius -= 20) {\n            path.moveToPoint(CGPointMake(center.x + currentRadius, center.y))\n\n            path.addArcWithCenter(center,\n                radius: currentRadius,\n                startAngle: 0.0,\n                endAngle: Float(M_PI) * 2.0,\n                clockwise: true)\n        }\n\n        path.lineWidth = 10\n\n        UIColor.lightGrayColor().setStroke()\n\n        path.stroke()\n    }\n\n}\n",
+          "sha256": "c5ceec657fd37658c92a7e9c3f92b727e87ad11fd815392624cede54956e6b9b"
+        },
+        {
+          "index": 2,
+          "html_class": "objective-c",
+          "content": "let maxRadius = CGFloat(hypot(Double(bounds.size.width), Double(bounds.size.height)) / 2.0)\n",
+          "sha256": "0c86cd3c082709484f9fbd25256bc243fa776cef8a4338c9bbcb52b84ea9b0d2"
+        },
+        {
+          "index": 3,
+          "html_class": "objective-c",
+          "content": "let maxRadius = hypot(bounds.size.width, bounds.size.height) / 2.0\n",
+          "sha256": "e3b135122b6eaf2c4aaa0fc5bc8fb43e602b077c02b1d70e0a2094834ddbddd1"
+        },
+        {
+          "index": 4,
+          "html_class": "objective-c",
+          "content": "'NSNumber' is not a subtype of 'CDouble'\n",
+          "sha256": "6029eeac31ed6c9e6e794e91b38709c64dd930baaf4a0729686826818eb699d5"
+        }
+      ]
+    },
+    {
+      "path": "/blog/2014/06/18/chapter-4-views-and-the-view-hierarchy-part3/",
+      "url": "http://takaakik.github.io/blog/2014/06/18/chapter-4-views-and-the-view-hierarchy-part3/",
+      "title": "Chapter 4: Views and the View Hierarchy Part3",
+      "published_at": "2014-06-18T16:41:44+09:00",
+      "blocks": [
+        {
+          "index": 1,
+          "html_class": "objective-c",
+          "content": "class SwiftBNRHypnosisView: UIView {\n\n-- snip --\n\n    override func drawRect(rect: CGRect)\n    {\n\n-- snip --\n\n        path.stroke()\n\n        let logoImage = UIImage(named: \"logo.png\")\n        logoImage.drawInRect(CGRectMake(center.x - (center.x/2),\n                                        center.y - (center.y/2),\n                                        center.x,\n                                        center.y))\n\n    }\n\n}\n",
+          "sha256": "20b3d79f00d9be0bb8ea59a2970b5aa1dde56feb225684a515c1887f08d6685c"
+        }
+      ]
+    },
+    {
+      "path": "/blog/2014/06/18/chapter-5-views-redrawing-and-uiscrollview-part1/",
+      "url": "http://takaakik.github.io/blog/2014/06/18/chapter-5-views-redrawing-and-uiscrollview-part1/",
+      "title": "Chapter 5 Views: Redrawing and UIScrollView Part1",
+      "published_at": "2014-06-18T17:07:11+09:00",
+      "blocks": [
+        {
+          "index": 1,
+          "html_class": "objective-c",
+          "content": "class SwiftBNRHypnosisView: UIView {\n\n    var circleColor : UIColor!\n\n    init(frame: CGRect) {\n        super.init(frame: frame)\n        self.backgroundColor = UIColor.clearColor()\n        self.circleColor = UIColor.lightGrayColor()\n    }\n\n    // Only override drawRect: if you perform custom drawing.\n    // An empty implementation adversely affects performance during animation.\n    override func drawRect(rect: CGRect)\n    {\n        let bounds: CGRect = self.bounds\n        var center = CGPoint()\n        center.x = bounds.origin.x + bounds.size.width / 2.0\n        center.y = bounds.origin.y + bounds.size.height / 2.0\n\n        let maxRadius = CGFloat(hypot(Double(bounds.size.width), Double(bounds.size.height)) / 2.0)\n        var path: UIBezierPath = UIBezierPath()\n\n        for (var currentRadius = maxRadius; currentRadius > 0; currentRadius -= 20) {\n            path.moveToPoint(CGPointMake(center.x + currentRadius, center.y))\n\n            path.addArcWithCenter(center,\n                radius: currentRadius,\n                startAngle: 0.0,\n                endAngle: Float(M_PI) * 2.0,\n                clockwise: true)\n        }\n\n        path.lineWidth = 10\n\n        self.circleColor.setStroke()\n\n        path.stroke()\n\n        let logoImage = UIImage(named: \"logo.png\")\n        logoImage.drawInRect(CGRectMake(center.x - (center.x/2),\n                                        center.y - (center.y/2),\n                                        center.x,\n                                        center.y))\n\n    }\n\n    override func touchesBegan(touches: NSSet!, withEvent event: UIEvent!) {\n        println(\"\\(self.description) was touched\")\n\n        let red = Double(arc4random() % 100) / 100.0;\n        let green = Double(arc4random() % 100) / 100.0;\n        let blue = Double(arc4random() % 100) / 100.0;\n\n        var randomColor: UIColor = UIColor(red: CGFloat(red), green: CGFloat(green), blue: CGFloat(blue), alpha: CGFloat(1.0))\n\n        self.circleColor = randomColor;\n        self.setNeedsDisplay();\n    }\n}\n",
+          "sha256": "9121ea3749fd0632373d2abbd087d148e9122d833d60c172b87e846dbde68104"
+        }
+      ]
+    },
+    {
+      "path": "/blog/2014/06/18/chapter-5-views-redrawing-and-uiscrollview-part2/",
+      "url": "http://takaakik.github.io/blog/2014/06/18/chapter-5-views-redrawing-and-uiscrollview-part2/",
+      "title": "Chapter 5 Views: Redrawing and UIScrollView Part2",
+      "published_at": "2014-06-18T17:33:37+09:00",
+      "blocks": [
+        {
+          "index": 1,
+          "html_class": "objective-c",
+          "content": "class AppDelegate: UIResponder, UIApplicationDelegate {\n\n    var window: UIWindow?\n\n\n    func application(application: UIApplication, didFinishLaunchingWithOptions launchOptions: NSDictionary?) -> Bool {\n        self.window = UIWindow(frame: UIScreen.mainScreen().bounds)\n\n        var screenRect: CGRect = self.window!.bounds\n        var bigRect: CGRect = screenRect;\n        bigRect.size.width *= 2.0;\n        bigRect.size.height *= 2.0;\n\n        var scrollView: UIScrollView = UIScrollView(frame: screenRect)\n        self.window!.addSubview(scrollView)\n\n        var hynosisView: SwiftBNRHypnosisView = SwiftBNRHypnosisView(frame: bigRect)\n        scrollView.addSubview(hynosisView)\n\n        scrollView.contentSize = bigRect.size;\n\n        self.window!.backgroundColor = UIColor.whiteColor()\n        self.window!.makeKeyAndVisible()\n        return true\n    }\n",
+          "sha256": "239925129899ed5802dea1188eb948e08f3f5558fc0699670dafc9b02479dbd5"
+        }
+      ]
+    },
+    {
+      "path": "/blog/2014/06/18/chapter-5-views-redrawing-and-uiscrollview-part3/",
+      "url": "http://takaakik.github.io/blog/2014/06/18/chapter-5-views-redrawing-and-uiscrollview-part3/",
+      "title": "Chapter 5 Views: Redrawing and UIScrollView Part3",
+      "published_at": "2014-06-18T17:46:53+09:00",
+      "blocks": [
+        {
+          "index": 1,
+          "html_class": "objective-c",
+          "content": "class AppDelegate: UIResponder, UIApplicationDelegate {\n\n    var window: UIWindow?\n\n\n    func application(application: UIApplication, didFinishLaunchingWithOptions launchOptions: NSDictionary?) -> Bool {\n        self.window = UIWindow(frame: UIScreen.mainScreen().bounds)\n\n        var screenRect: CGRect = self.window!.bounds\n        var bigRect: CGRect = screenRect;\n        bigRect.size.width *= 2.0;\n\n        var scrollView: UIScrollView = UIScrollView(frame: screenRect)\n        scrollView.pagingEnabled = true;\n        self.window!.addSubview(scrollView)\n\n        var hynosisView: SwiftBNRHypnosisView = SwiftBNRHypnosisView(frame: screenRect)\n        scrollView.addSubview(hynosisView)\n\n        screenRect.origin.x += screenRect.size.width;\n        var anotherView: SwiftBNRHypnosisView = SwiftBNRHypnosisView(frame: screenRect)\n        scrollView.addSubview(anotherView)\n\n        scrollView.contentSize = bigRect.size;\n\n        self.window!.backgroundColor = UIColor.whiteColor()\n        self.window!.makeKeyAndVisible()\n        return true\n    }\n",
+          "sha256": "ac356b1ac39227796dfcaf49507635439aa9a78a4b9197aadbab8cdf5301d591"
+        }
+      ]
+    },
+    {
+      "path": "/blog/2014/06/18/chapter-6-view-controllers-part1/",
+      "url": "http://takaakik.github.io/blog/2014/06/18/chapter-6-view-controllers-part1/",
+      "title": "Chapter 6 View Controllers Part1",
+      "published_at": "2014-06-18T19:07:20+09:00",
+      "blocks": [
+        {
+          "index": 1,
+          "html_class": "objective-c",
+          "content": "import UIKit\n\nclass SwiftBNRHypnosisViewController: UIViewController {\n    override func loadView() {\n        var frame: CGRect = UIScreen.mainScreen().bounds\n        var backgroundView: SwiftBNRHypnosisView = SwiftBNRHypnosisView(frame: frame)\n\n        self.view = backgroundView;\n    }\n}\n",
+          "sha256": "5a7594cc6c0680958c1ef766a5b185b22bc1d3d43c46ef1322e079ec6ab264f8"
+        },
+        {
+          "index": 2,
+          "html_class": "objective-c",
+          "content": "import UIKit\n\n@UIApplicationMain\nclass AppDelegate: UIResponder, UIApplicationDelegate {\n\n    var window: UIWindow?\n\n\n    func application(application: UIApplication, didFinishLaunchingWithOptions launchOptions: NSDictionary?) -> Bool {\n        self.window = UIWindow(frame: UIScreen.mainScreen().bounds)\n        // Override point for customization after application launch.\n\n        var hvc: SwiftBNRHypnosisViewController = SwiftBNRHypnosisViewController()\n        self.window!.rootViewController = hvc\n\n        self.window!.backgroundColor = UIColor.whiteColor()\n        self.window!.makeKeyAndVisible()\n        return true\n    }\n",
+          "sha256": "6406595b00894e10bb6f4e8876eb0961a69eb1ebf4a01c806bbc9909131ebcaa"
+        }
+      ]
+    },
+    {
+      "path": "/blog/2014/06/19/chapter-6-view-controllers-part2/",
+      "url": "http://takaakik.github.io/blog/2014/06/19/chapter-6-view-controllers-part2/",
+      "title": "Chapter 6 View Controllers Part2",
+      "published_at": "2014-06-19T15:53:41+09:00",
+      "blocks": [
+        {
+          "index": 1,
+          "html_class": "objective-c",
+          "content": "import UIKit\n\nclass SwiftBNRReminderViewController: UIViewController {\n    @IBOutlet var datePicker: UIDatePicker\n\n    @IBAction func addReminder(AnyObject) {\n        var date: NSDate = self.datePicker.date;\n        println(\"Setting a reminder for \\(date)\");\n    }\n}\n",
+          "sha256": "0064ea97d98ee69fb3ce76cb4387d5c3ad8ed3b18223533527f44bf7d2f0bbad"
+        },
+        {
+          "index": 2,
+          "html_class": "objective-c",
+          "content": "import UIKit\n\n@UIApplicationMain\nclass AppDelegate: UIResponder, UIApplicationDelegate {\n\n    var window: UIWindow?\n\n\n    func application(application: UIApplication, didFinishLaunchingWithOptions launchOptions: NSDictionary?) -> Bool {\n        self.window = UIWindow(frame: UIScreen.mainScreen().bounds)\n        // Override point for customization after application launch.\n\n        let hvc = SwiftBNRHypnosisViewController()\n\n        var appBundle: NSBundle = NSBundle.mainBundle()\n\n        let rvc = SwiftBNRReminderViewController(nibName: \"SwiftBNRReminderViewController\", bundle: appBundle)\n\n        self.window!.rootViewController = rvc\n\n        self.window!.backgroundColor = UIColor.whiteColor()\n        self.window!.makeKeyAndVisible()\n        return true\n    }\n",
+          "sha256": "45e63475c2a0e5eb0e972c118afe58dc240dfd3a688760efe7785372aa0aedf3"
+        }
+      ]
+    },
+    {
+      "path": "/blog/2014/06/19/chapter-6-view-controllers-part3/",
+      "url": "http://takaakik.github.io/blog/2014/06/19/chapter-6-view-controllers-part3/",
+      "title": "Chapter 6 View Controllers Part3",
+      "published_at": "2014-06-19T17:23:09+09:00",
+      "blocks": [
+        {
+          "index": 1,
+          "html_class": "objective-c",
+          "content": "import UIKit\n\n@UIApplicationMain\nclass AppDelegate: UIResponder, UIApplicationDelegate {\n\n    var window: UIWindow?\n\n\n    func application(application: UIApplication, didFinishLaunchingWithOptions launchOptions: NSDictionary?) -> Bool {\n        self.window = UIWindow(frame: UIScreen.mainScreen().bounds)\n        // Override point for customization after application launch.\n        var appBundle: NSBundle = NSBundle.mainBundle()\n\n        let hvc = SwiftBNRHypnosisViewController(nibName: \"SwiftBNRHypnosisViewController\", bundle: appBundle)\n        let rvc = SwiftBNRReminderViewController(nibName: \"SwiftBNRReminderViewController\", bundle: appBundle)\n\n        let tabBarController = UITabBarController();\n        tabBarController.viewControllers = [hvc, rvc]\n\n        self.window!.rootViewController = tabBarController\n\n        self.window!.backgroundColor = UIColor.whiteColor()\n        self.window!.makeKeyAndVisible()\n        return true\n    }\n",
+          "sha256": "63255c7f81b50b3a10effd94c5a56eb3b45e346c69adb810471ddcdd0f9bbaf9"
+        },
+        {
+          "index": 2,
+          "html_class": "objective-c",
+          "content": "import UIKit\n\nclass SwiftBNRHypnosisViewController: UIViewController {\n\n    init(nibName nibNameOrNil: String?, bundle nibBundleOrNil: NSBundle?) {\n        super.init(nibName: nibNameOrNil, bundle: nibBundleOrNil)\n        // Custom initialization\n        self.tabBarItem.title = \"Hypnotise\";\n\n        let image = UIImage(named: \"Hypno.png\");\n        self.tabBarItem.image = image;\n    }\n",
+          "sha256": "3f4c3025287797a86019091c7a9b09cb38a3416aab5dac60f5c995d5c15b3a49"
+        },
+        {
+          "index": 3,
+          "html_class": "objective-c",
+          "content": "import UIKit\n\nclass SwiftBNRReminderViewController: UIViewController {\n\n    init(nibName nibNameOrNil: String?, bundle nibBundleOrNil: NSBundle?) {\n        super.init(nibName: nibNameOrNil, bundle: nibBundleOrNil)\n        // Custom initialization\n        self.tabBarItem.title = \"Reminder\";\n\n        let image = UIImage(named: \"Hypno.png\");\n        self.tabBarItem.image = image;\n    }\n",
+          "sha256": "2dcf7bd1471372314e344c25a97ce2a6ae61f98d30f4c953309ab31e92f1f231"
+        }
+      ]
+    },
+    {
+      "path": "/blog/2014/06/20/chapter-6-view-controllers-part4-in-objective-c/",
+      "url": "http://takaakik.github.io/blog/2014/06/20/chapter-6-view-controllers-part4-in-objective-c/",
+      "title": "Chapter 6 View Controllers Part4 in Objective-C",
+      "published_at": "2014-06-20T13:10:32+09:00",
+      "blocks": [
+        {
+          "index": 1,
+          "html_class": "",
+          "content": "2014-06-19 18:52:21.223 HypnoNerd[8232:143698] Attempting to schedule a local notification <UIConcreteLocalNotification: 0xb88a190>{fire date = Thursday, June 19, 2014 at 6:53:17 PM Japan Standard Time, time zone = (null), repeat interval = 0, repeat count = UILocalNotificationInfiniteRepeatCount, next fire date = Thursday, June 19, 2014 at 6:53:17 PM Japan Standard Time, user info = (null)} with an alert but haven't received permission from the user to display alerts",
+          "sha256": "1a30c2b95b2eb19825af0c4b8f661545486130f4fc67d2e66c2502379cbabe57"
+        },
+        {
+          "index": 2,
+          "html_class": "objective-c",
+          "content": "- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {\n    self.window = [[UIWindow alloc] initWithFrame:[[UIScreen mainScreen] bounds]];\n\n-- snip\n\n    [[UIApplication sharedApplication] registerUserNotificationSettings:[UIUserNotificationSettings settingsForTypes:(UIUserNotificationTypeSound | UIUserNotificationTypeAlert | UIUserNotificationTypeBadge) categories:nil]];\n\n    return YES;\n}\n",
+          "sha256": "8b23deb0c82096875d86d35bf6d80385f5a121400de246c77b5c7a13eefe8f52"
+        }
+      ]
+    },
+    {
+      "path": "/blog/2014/06/20/chapter-6-view-controllers-part5/",
+      "url": "http://takaakik.github.io/blog/2014/06/20/chapter-6-view-controllers-part5/",
+      "title": "Chapter 6 View Controllers Part5",
+      "published_at": "2014-06-20T13:29:16+09:00",
+      "blocks": [
+        {
+          "index": 1,
+          "html_class": "objective-c",
+          "content": "import UIKit\n\nclass SwiftBNRReminderViewController: UIViewController {\n\n-- snip --\n\n    @IBAction func addReminder(AnyObject) {\n        var date: NSDate = self.datePicker.date;\n        println(\"Setting a reminder for \\(date)\");\n\n        var note = UILocalNotification();\n\n        note.alertBody = \"Hypnotise me!\"\n        note.fireDate = date\n        UIApplication.sharedApplication().scheduleLocalNotification(note)\n    }\n}\n",
+          "sha256": "3ecb3e1a7a35c3401cef8dd7964184a226b60f5a4344d1aed4a3b1f003bd6e62"
+        },
+        {
+          "index": 2,
+          "html_class": "objective-c",
+          "content": "import UIKit\n\n@UIApplicationMain\nclass AppDelegate: UIResponder, UIApplicationDelegate {\n\n    var window: UIWindow?\n\n\n    func application(application: UIApplication, didFinishLaunchingWithOptions launchOptions: NSDictionary?) -> Bool {\n        self.window = UIWindow(frame: UIScreen.mainScreen().bounds)\n        // Override point for customization after application launch.\n        application.registerUserNotificationSettings(UIUserNotificationSettings(forTypes: UIUserNotificationType.Sound | UIUserNotificationType.Alert |\n            UIUserNotificationType.Badge, categories: nil\n            ))\n",
+          "sha256": "4c6201ea689277cbff07b14f8d099964599a96a3834616b9a8f8f757f5bac11b"
+        }
+      ]
+    },
+    {
+      "path": "/blog/2014/06/20/chapter-6-view-controllers-part6/",
+      "url": "http://takaakik.github.io/blog/2014/06/20/chapter-6-view-controllers-part6/",
+      "title": "Chapter 6 View Controllers Part6",
+      "published_at": "2014-06-20T13:54:56+09:00",
+      "blocks": [
+        {
+          "index": 1,
+          "html_class": "objective-c",
+          "content": "import UIKit\n\nclass SwiftBNRReminderViewController: UIViewController {\n\n-- snip --\n\n    override func viewDidLoad(){\n        super.viewDidLoad()\n\n        println(\"SwiftBNRReminderViewController loaded its view.\")\n    }\n\n    override func viewWillAppear(animated: Bool) {\n        super.viewWillAppear(animated);\n\n        self.datePicker.minimumDate = NSDate(timeIntervalSinceNow: 60)\n    }\n}\n",
+          "sha256": "829125605b7eefb619689229590e487f5f8242c47a081d33d9cf58c772f92b24"
+        },
+        {
+          "index": 2,
+          "html_class": "objective-c",
+          "content": "import UIKit\n\nclass SwiftBNRHypnosisViewController: UIViewController {\n\n-- snip --\n\n    override func viewDidLoad(){\n        super.viewDidLoad()\n\n        println(\"SwiftBNRHypnosisViewController loaded its view.\")\n    }\n}\n",
+          "sha256": "cbe1a1f8a9a663deb61a91c0174dde61567cf65c307d20d18359e90b19b54c9f"
+        }
+      ]
+    },
+    {
+      "path": "/blog/2014/06/20/chapter-7-delegation-and-text-input-part1/",
+      "url": "http://takaakik.github.io/blog/2014/06/20/chapter-7-delegation-and-text-input-part1/",
+      "title": "Chapter 7 Delegation and Text Input Part1",
+      "published_at": "2014-06-20T18:34:09+09:00",
+      "blocks": [
+        {
+          "index": 1,
+          "html_class": "objective-c",
+          "content": "import UIKit\n\nclass SwiftBNRHypnosisViewController: UIViewController, UITextFieldDelegate {\n\n-- snip --\n\n    func textFieldShouldReturn(textField: UITextField!) -> Bool {\n        println(\"\\(textField.text)\")\n\n        self.drawHypnoticMessage(textField.text)\n\n        textField.text = \"\"\n        textField.resignFirstResponder()\n\n        return true\n    }\n\n    func drawHypnoticMessage(message: NSString) {\n        for (var i = 0; i < 20; i++) {\n\n            var messageLabel = UILabel()\n\n            messageLabel.backgroundColor = UIColor.clearColor()\n            messageLabel.textColor = UIColor.whiteColor();\n            messageLabel.text = message;\n\n            messageLabel.sizeToFit();\n\n            var width = UInt32(self.view.bounds.size.width - messageLabel.bounds.size.width);\n            var x = Int(arc4random() % width)\n\n            var height = UInt32(self.view.bounds.size.height - messageLabel.bounds.size.height);\n            var y = Int(arc4random() % height)\n\n            var frame = messageLabel.frame\n            frame.origin = CGPointMake(CGFloat(x), CGFloat(y))\n            messageLabel.frame = frame;\n\n            self.view.addSubview(messageLabel)\n\n            var motionEffect = UIInterpolatingMotionEffect(keyPath: \"center.x\", type: UIInterpolatingMotionEffectType.TiltAlongHorizontalAxis)\n            motionEffect.minimumRelativeValue = -25;\n            motionEffect.maximumRelativeValue = 25;\n            messageLabel.addMotionEffect(motionEffect);\n\n            motionEffect = UIInterpolatingMotionEffect(keyPath: \"center.y\", type: UIInterpolatingMotionEffectType.TiltAlongVerticalAxis)\n            motionEffect.minimumRelativeValue = -25;\n            motionEffect.maximumRelativeValue = 25;\n            messageLabel.addMotionEffect(motionEffect);\n        }\n    }\n}\n",
+          "sha256": "4a057443f168b7588930b79a0ee3c57c5f510cd9b650aac3e950f77b96517b5f"
+        }
+      ]
+    },
+    {
+      "path": "/blog/2014/06/24/chapter-8-uitableview-and-uitableviewcontroller/",
+      "url": "http://takaakik.github.io/blog/2014/06/24/chapter-8-uitableview-and-uitableviewcontroller/",
+      "title": "Chapter 8 UITableView and UITableViewController",
+      "published_at": "2014-06-24T13:14:59+09:00",
+      "blocks": [
+        {
+          "index": 1,
+          "html_class": "objective-c",
+          "content": "import UIKit\n\n@UIApplicationMain\nclass AppDelegate: UIResponder, UIApplicationDelegate {\n\n    var window: UIWindow?\n\n\n    func application(application: UIApplication, didFinishLaunchingWithOptions launchOptions: NSDictionary?) -> Bool {\n        self.window = UIWindow(frame: UIScreen.mainScreen().bounds)\n        // Override point for customization after application launch.\n\n        let itemViewController = SwiftBNRItemViewController()\n        self.window!.rootViewController = itemViewController\n\n        self.window!.backgroundColor = UIColor.whiteColor()\n        self.window!.makeKeyAndVisible()\n        return true\n    }\n",
+          "sha256": "142a70f3596326d812e9aa5a7dedf478329b1bfd68f2f0fc78769b69b219bed5"
+        },
+        {
+          "index": 2,
+          "html_class": "objective-c",
+          "content": "import UIKit\n\nclass SwiftBNRItemViewController: UITableViewController, UITableViewDataSource, UITableViewDelegate  {\n\n    // http://forums.bignerdranch.com/viewtopic.php?f=489&t=8939\n\n    // All instances of TableViewController should use UITableViewStyle.Plain\n    // and this initializer\n    convenience init() {\n        self.init(style: UITableViewStyle.Plain)\n\n        // Initialize the ItemStore to have 5 random items\n        for _ in 0..5 {\n            SwiftBNRItemStore.sharedStore.createItem()\n        }\n    }\n\n    /*\n    // should be using this, but use of UITableViewController.init(style:) has a\n    // bug where it accidentally calls \"unimplemented initializer 'init(nibName:bundle:)\"\n    init() {\n        super.init(style: UITableViewStyle.Plain)\n    }*/\n\n    override func viewDidLoad() {\n        super.viewDidLoad()\n        self.tableView.registerClass(UITableViewCell.self, forCellReuseIdentifier: \"UITableViewCell\")\n    }\n\n    override func tableView(tableView: UITableView!, numberOfRowsInSection section: Int) -> Int {\n        return SwiftBNRItemStore.sharedStore.allItems.count\n    }\n\n    override func tableView(tableView: UITableView!, cellForRowAtIndexPath indexPath:NSIndexPath!) -> UITableViewCell! {\n        //let cell = UITableViewCell(style: UITableViewCellStyle.Default, reuseIdentifier: \"UITableViewCell\")\n        let cell : UITableViewCell = tableView.dequeueReusableCellWithIdentifier(\"UITableViewCell\", forIndexPath: indexPath) as UITableViewCell\n        var items = SwiftBNRItemStore.sharedStore.allItems\n        var item = SwiftBNRItem()\n        item = items[indexPath.row]\n\n        cell.textLabel.text = item.description\n\n        return cell\n    }\n}\n",
+          "sha256": "41ae67d0421f7d524f27e5828a93aab96c28613babd34fd9c721953dacc2b5ed"
+        },
+        {
+          "index": 3,
+          "html_class": "objective-c",
+          "content": "import UIKit\n\nlet _GlobalItemStoreSharedInstance = SwiftBNRItemStore()\n\nclass SwiftBNRItemStore: NSObject {\n\n    class var sharedStore : SwiftBNRItemStore {\n        return _GlobalItemStoreSharedInstance\n    }\n\n    var _privateItems = SwiftBNRItem[]()\n\n    var allItems: SwiftBNRItem[] {\n        return _privateItems\n    }\n\n    func createItem() -> SwiftBNRItem {\n        var item = SwiftBNRItem.randomItem()\n        _privateItems.append(item)\n        return item\n    }\n}\n",
+          "sha256": "cf529ddb9aa53aa0a90f311676f5e5128dd91a16b0ac8377c90f8ef40010b44b"
+        }
+      ]
+    },
+    {
+      "path": "/blog/2014/06/24/chapter-9-editing-uitableview/",
+      "url": "http://takaakik.github.io/blog/2014/06/24/chapter-9-editing-uitableview/",
+      "title": "Chapter 9 Editing UITableView",
+      "published_at": "2014-06-24T18:34:12+09:00",
+      "blocks": [
+        {
+          "index": 1,
+          "html_class": "objective-c",
+          "content": "import UIKit\n\nclass SwiftBNRItemViewController: UITableViewController, UITableViewDataSource, UITableViewDelegate  {\n\n    // http://forums.bignerdranch.com/viewtopic.php?f=489&t=8939\n\n    // All instances of TableViewController should use UITableViewStyle.Plain\n    // and this initializer\n    convenience init() {\n        self.init(style: UITableViewStyle.Plain)\n    }\n\n    /*\n    // should be using this, but use of UITableViewController.init(style:) has a\n    // bug where it accidentally calls \"unimplemented initializer 'init(nibName:bundle:)\"\n    init() {\n        super.init(style: UITableViewStyle.Plain)\n    }\n    */\n\n    override func viewDidLoad() {\n        super.viewDidLoad()\n        self.tableView.registerClass(UITableViewCell.self, forCellReuseIdentifier: \"UITableViewCell\")\n        self.tableView.tableHeaderView = self.headerView\n    }\n\n    override func tableView(tableView: UITableView!, numberOfRowsInSection section: Int) -> Int {\n        return SwiftBNRItemStore.sharedStore.allItems.count\n    }\n\n    override func tableView(tableView: UITableView!, cellForRowAtIndexPath indexPath:NSIndexPath!) -> UITableViewCell! {\n        //let cell = UITableViewCell(style: UITableViewCellStyle.Default, reuseIdentifier: \"UITableViewCell\")\n        let cell : UITableViewCell = tableView.dequeueReusableCellWithIdentifier(\"UITableViewCell\", forIndexPath: indexPath) as UITableViewCell\n        var items = SwiftBNRItemStore.sharedStore.allItems\n        var item = SwiftBNRItem()\n        item = items[indexPath.row]\n\n        cell.textLabel.text = item.description\n\n        return cell\n    }\n\n    override func tableView(tableView: UITableView!, commitEditingStyle editingStyle:UITableViewCellEditingStyle, forRowAtIndexPath indexPath:NSIndexPath) {\n        if (editingStyle == UITableViewCellEditingStyle.Delete) {\n            var items = SwiftBNRItemStore.sharedStore.allItems\n            var item = SwiftBNRItem()\n            item = items[indexPath.row]\n\n            SwiftBNRItemStore.sharedStore.removeItem(item)\n\n            self.tableView.deleteRowsAtIndexPaths([indexPath], withRowAnimation: UITableViewRowAnimation.Fade)\n        }\n    }\n\n    override func tableView(tableView: UITableView!, moveRowAtIndexPath sourceIndexPath:NSIndexPath, toIndexPath destinationIndexPath:NSIndexPath) {\n        SwiftBNRItemStore.sharedStore.moveItemAtIndex(sourceIndexPath.row, toIndex: destinationIndexPath.row)\n    }\n\n    var _headerView : UIView? = nil\n    @IBOutlet var headerView : UIView {\n        get {\n            if !_headerView {\n                NSBundle.mainBundle().loadNibNamed(\"HeaderView\", owner: self, options: nil)\n            }\n            return _headerView!\n        }\n        set {\n            _headerView = newValue\n        }\n    }\n\n    @IBAction func addNewItem(sender: AnyObject) {\n        var newItem = SwiftBNRItemStore.sharedStore.createItem()\n\n        let lastRow = SwiftBNRItemStore.sharedStore.allItems.indexOf(object: newItem)\n        let indexPath = NSIndexPath(forRow: lastRow, inSection:0)\n\n        self.tableView.insertRowsAtIndexPaths([indexPath], withRowAnimation: UITableViewRowAnimation.Top);\n    }\n\n    @IBAction func toggleEditingMode(sender: AnyObject) {\n        if (self.editing) {\n            sender.setTitle(\"Edit\", forState: UIControlState.Normal)\n            self.setEditing(false, animated:true)\n        } else {\n            sender.setTitle(\"Done\", forState: UIControlState.Normal)\n            self.setEditing(true, animated:true)\n        }\n    }\n}\n",
+          "sha256": "ca8134ea78123a8925b22e164643784b55b07e8583b3200e69726fe3812c938d"
+        },
+        {
+          "index": 2,
+          "html_class": "objective-c",
+          "content": "import UIKit\n\n// http://forums.bignerdranch.com/viewtopic.php?f=490&t=8942\n\nimport Foundation\nextension Array {\n    func indexOf(#object:AnyObject) -> Int {\n        return self.bridgeToObjectiveC().indexOfObject(object)\n    }\n}\n\nlet _GlobalItemStoreSharedInstance = SwiftBNRItemStore()\n\nclass SwiftBNRItemStore: NSObject {\n\n    class var sharedStore : SwiftBNRItemStore {\n        return _GlobalItemStoreSharedInstance\n    }\n\n    var _privateItems = SwiftBNRItem[]()\n\n    var allItems: SwiftBNRItem[] {\n        return _privateItems\n    }\n\n    func createItem() -> SwiftBNRItem {\n        var item = SwiftBNRItem.randomItem()\n        _privateItems.append(item)\n        return item\n    }\n\n    func removeItem(item: SwiftBNRItem) {\n        for (index, element) in enumerate(_privateItems) {\n            if element === item {\n                _privateItems.removeAtIndex(index)\n            }\n        }\n    }\n\n    func moveItemAtIndex(fromIndex: Int, toIndex: Int) {\n        if (fromIndex == toIndex) {\n            return\n        }\n\n        let item = _privateItems[fromIndex]\n\n        _privateItems.removeAtIndex(fromIndex)\n        _privateItems.insert(item, atIndex: toIndex)\n    }\n}\n",
+          "sha256": "f71b889d7db7ecf00973592693723d8c7c432b8dc6515187c4478765b362857b"
+        }
+      ]
+    },
+    {
+      "path": "/blog/2014/06/26/chapter-10-uinavigationcontroller-part1/",
+      "url": "http://takaakik.github.io/blog/2014/06/26/chapter-10-uinavigationcontroller-part1/",
+      "title": "Chapter 10 UINavigationController Part1",
+      "published_at": "2014-06-26T18:47:20+09:00",
+      "blocks": [
+        {
+          "index": 1,
+          "html_class": "objective-c",
+          "content": "import UIKit\n\nclass SwiftBNRItemViewController: UITableViewController, UITableViewDataSource, UITableViewDelegate  {\n\n-- snip --\n\n    override func tableView(tableView: UITableView!, didSelectRowAtIndexPath indexPath: NSIndexPath!) {\n        var detailViewController = SwiftBNRDetailViewController(nibName: \"SwiftBNRDetailViewController\", bundle: nil)\n\n        var items = SwiftBNRItemStore.sharedStore.allItems\n        var selectedItem = items[indexPath.row]\n\n        detailViewController.item = selectedItem\n\n        self.navigationController.pushViewController(detailViewController, animated: true)\n    }\n\n    override func viewWillAppear(animated: Bool) {\n        super.viewWillAppear(animated)\n\n        self.tableView.reloadData()\n    }\n",
+          "sha256": "4f69e376f2fc608447796160b57f95fcbb14c29670e52fa39fc84a8c07cadf7c"
+        },
+        {
+          "index": 2,
+          "html_class": "objective-c",
+          "content": "import UIKit\n\nclass SwiftBNRDetailViewController: UIViewController {\n\n    @IBOutlet var nameField : UITextField\n    @IBOutlet var serialNumberField : UITextField\n    @IBOutlet var valueField : UITextField\n    @IBOutlet var dateLabel : UILabel\n\n    var item : SwiftBNRItem = SwiftBNRItem()\n\n    init(nibName nibNameOrNil: String?, bundle nibBundleOrNil: NSBundle?) {\n        super.init(nibName: nibNameOrNil, bundle: nibBundleOrNil)\n        // Custom initialization\n    }\n\n    override func viewDidLoad() {\n        super.viewDidLoad()\n\n        // Do any additional setup after loading the view.\n    }\n\n    override func viewWillAppear(animated: Bool) {\n        super.viewWillAppear(animated);\n\n        self.nameField.text = item.itemName\n        self.serialNumberField.text = item.serialNumber\n        self.valueField.text = \"\\(item.valueInDollars)\"\n\n        let dateFormatter = NSDateFormatter()\n        dateFormatter.dateStyle = .MediumStyle\n        dateFormatter.timeStyle = .NoStyle\n        self.dateLabel.text = \"\\(dateFormatter.stringFromDate(item.createDate))\"\n    }\n\n    override func viewWillDisappear(animated: Bool) {\n        super.viewWillDisappear(animated)\n\n        self.view.endEditing(true)\n\n        item.itemName = self.nameField.text\n        item.serialNumber = self.serialNumberField.text\n        item.valueInDollars = self.valueField.text.toInt()!\n    }\n}\n",
+          "sha256": "cf9969b3e27a1ff5f01003c6df31a38b07ad5afa628b70899466b429a70192bc"
+        }
+      ]
+    },
+    {
+      "path": "/blog/2014/06/27/chapter-10-uinavigationcontroller-part2/",
+      "url": "http://takaakik.github.io/blog/2014/06/27/chapter-10-uinavigationcontroller-part2/",
+      "title": "Chapter 10 UINavigationController Part2",
+      "published_at": "2014-06-27T17:44:35+09:00",
+      "blocks": [
+        {
+          "index": 1,
+          "html_class": "objective-c",
+          "content": "import UIKit\n\nclass SwiftBNRItemViewController: UITableViewController, UITableViewDataSource, UITableViewDelegate  {\n\n    // http://forums.bignerdranch.com/viewtopic.php?f=489&t=8939\n\n    // All instances of TableViewController should use UITableViewStyle.Plain\n    // and this initializer\n    convenience init() {\n        self.init(style: UITableViewStyle.Plain)\n\n        let navItem = self.navigationItem;\n        navItem.title = \"Homepwner\";\n\n        let bbi = UIBarButtonItem(barButtonSystemItem: UIBarButtonSystemItem.Add, target: self, action: \"addNewItem:\")\n        navItem.rightBarButtonItem = bbi;\n\n        navItem.leftBarButtonItem = self.editButtonItem();\n    }\n\n    /*\n    // should be using this, but use of UITableViewController.init(style:) has a\n    // bug where it accidentally calls \"unimplemented initializer 'init(nibName:bundle:)\"\n    init() {\n        super.init(style: UITableViewStyle.Plain)\n    }\n    */\n",
+          "sha256": "c36265366970c2c830c0db69daa2f696fc07976ab9bacf676e478681df6e9544"
+        },
+        {
+          "index": 2,
+          "html_class": "objective-c",
+          "content": "import UIKit\n\nclass SwiftBNRDetailViewController: UIViewController {\n\n-- snip --\n\n    override func viewWillAppear(animated: Bool) {\n        super.viewWillAppear(animated);\n\n        self.navigationItem.title = item.itemName\n\n        self.nameField.text = item.itemName\n        self.serialNumberField.text = item.serialNumber\n        self.valueField.text = \"\\(item.valueInDollars)\"\n\n        let dateFormatter = NSDateFormatter()\n        dateFormatter.dateStyle = .MediumStyle\n        dateFormatter.timeStyle = .NoStyle\n        self.dateLabel.text = \"\\(dateFormatter.stringFromDate(item.createDate))\"\n    }\n",
+          "sha256": "50b2f75a9c63d9d433be08d5e834092d2a7598020b4158650d208673f1063ea1"
+        }
+      ]
+    },
+    {
+      "path": "/blog/2014/06/30/chapter-11-camera-part1/",
+      "url": "http://takaakik.github.io/blog/2014/06/30/chapter-11-camera-part1/",
+      "title": "Chapter 11 Camera Part1",
+      "published_at": "2014-06-30T17:42:10+09:00",
+      "blocks": [
+        {
+          "index": 1,
+          "html_class": "objective-c",
+          "content": "import UIKit\n\nclass SwiftBNRDetailViewController: UIViewController, UINavigationControllerDelegate, UIImagePickerControllerDelegate {\n\n    @IBOutlet var nameField : UITextField\n    @IBOutlet var serialNumberField : UITextField\n    @IBOutlet var valueField : UITextField\n    @IBOutlet var dateLabel : UILabel\n    @IBOutlet var imageView : UIImageView\n    @IBOutlet var toolBar : UIToolbar\n\n-- snip --\n\n    @IBAction func takePicture(sender : AnyObject) {\n        let imagePicker = UIImagePickerController()\n        if (UIImagePickerController.isSourceTypeAvailable(UIImagePickerControllerSourceType.Camera)) {\n            imagePicker.sourceType = UIImagePickerControllerSourceType.Camera\n        } else {\n            imagePicker.sourceType = UIImagePickerControllerSourceType.PhotoLibrary\n        }\n\n        imagePicker.delegate = self\n        self.presentViewController(imagePicker, animated: true, completion: nil)\n    }\n\n    func imagePickerController(picker: UIImagePickerController!, didFinishPickingImage image: UIImage!, editingInfo: NSDictionary!){\n        self.imageView.image = image\n\n        self.dismissViewControllerAnimated(true, completion: nil)\n    }\n",
+          "sha256": "c1727f1d431b97e3080aa4273be34f31712b74b18f3774aec826722b9649308e"
+        }
+      ]
+    },
+    {
+      "path": "/blog/2014/07/01/chapter-11-camera-part2/",
+      "url": "http://takaakik.github.io/blog/2014/07/01/chapter-11-camera-part2/",
+      "title": "Chapter 11 Camera Part2",
+      "published_at": "2014-07-01T18:34:45+09:00",
+      "blocks": [
+        {
+          "index": 1,
+          "html_class": "objective-c",
+          "content": "import UIKit\n\nlet _GlobalImageStoreSharedInstance = SwiftBNRImageStore()\n\nclass SwiftBNRImageStore: NSObject {\n\n    class var sharedStore: SwiftBNRImageStore {\n        struct Singleton {\n            // lazily initiated, thread-safe from 'let'\n            static let instance = SwiftBNRImageStore()\n        }\n        return Singleton.instance\n    }\n\n    var _privateDictionary = Dictionary<String, UIImage>()\n\n    var allImages: Dictionary<String, UIImage> {\n        return _privateDictionary\n    }\n\n    func setImage(image: UIImage, forKey key: String) {\n        _privateDictionary.updateValue(image, forKey: key)\n    }\n\n    func imageForKey(key: String) -> UIImage? {\n        return _privateDictionary[key]\n    }\n\n    func deleteImageForKey(key: String) {\n        _privateDictionary.removeValueForKey(key)\n    }\n}\n",
+          "sha256": "678229bc1670127ef59dc669602525bb211c0cb621d2f272702584a097d70dea"
+        },
+        {
+          "index": 2,
+          "html_class": "objective-c",
+          "content": "class SwiftBNRItem: NSObject {\n    var itemName: String\n    var serialNumber: String\n    var valueInDollars: Integer\n    var createDate: NSDate\n    var itemKey: String\n\n-- snip --\n\n    // Designated initializer for SwiftBNRItem\n    init(name: String = \"Item\", value: Integer = 0, sNumber: String = \"\")\n    {\n        itemName = name\n        serialNumber = sNumber\n        valueInDollars = value\n        createDate = NSDate.date()\n\n        let uuid = NSUUID()\n        let key = uuid.UUIDString\n        itemKey = key\n\n        super.init()\n    }\n",
+          "sha256": "27ef95e34fce0f173800dbaf2e3e6bdb2d68e34e8223b49bef6ccd925ff91df1"
+        },
+        {
+          "index": 3,
+          "html_class": "objective-c",
+          "content": "class SwiftBNRItemStore: NSObject {\n\n-- snip --\n\n    func removeItem(item: SwiftBNRItem) {\n        for (index, element) in enumerate(_privateItems) {\n            if element === item {\n                SwiftBNRImageStore.sharedStore.deleteImageForKey(item.itemKey)\n                _privateItems.removeAtIndex(index)\n            }\n        }\n    }\n",
+          "sha256": "5002a19ed7951ed5250bdfa19c7cbc863cef5e498ccc1d7830e8abd70ff086ff"
+        },
+        {
+          "index": 4,
+          "html_class": "objective-c",
+          "content": "import UIKit\n\nclass SwiftBNRDetailViewController: UIViewController, UINavigationControllerDelegate, UIImagePickerControllerDelegate, UITextFieldDelegate {\n\n-- snip --\n\n    override func viewWillAppear(animated: Bool) {\n        super.viewWillAppear(animated);\n\n        self.navigationItem.title = item.itemName\n\n        self.nameField.text = item.itemName\n        self.serialNumberField.text = item.serialNumber\n        self.valueField.text = \"\\(item.valueInDollars)\"\n\n        let dateFormatter = NSDateFormatter()\n        dateFormatter.dateStyle = .MediumStyle\n        dateFormatter.timeStyle = .NoStyle\n        self.dateLabel.text = \"\\(dateFormatter.stringFromDate(item.createDate))\"\n\n        var itemKey = self.item.itemKey\n        var imageToDisplay = SwiftBNRImageStore.sharedStore.imageForKey(itemKey)\n        self.imageView.image = imageToDisplay\n    }\n\n-- snip --\n\n    func imagePickerController(picker: UIImagePickerController!, didFinishPickingImage image: UIImage!, editingInfo: NSDictionary!){\n        SwiftBNRImageStore.sharedStore.setImage(image, forKey: self.item.itemKey)\n        self.imageView.image = image\n\n        self.dismissViewControllerAnimated(true, completion: nil)\n    }\n",
+          "sha256": "32c9c898ac88f121e8a948bd395ca4bde91817bd608fb20a4228158403b88f37"
+        }
+      ]
+    },
+    {
+      "path": "/blog/2014/07/01/chapter-11-camera-part3/",
+      "url": "http://takaakik.github.io/blog/2014/07/01/chapter-11-camera-part3/",
+      "title": "Chapter 11 Camera Part3",
+      "published_at": "2014-07-01T18:35:25+09:00",
+      "blocks": [
+        {
+          "index": 1,
+          "html_class": "objective-c",
+          "content": "import UIKit\n\nclass SwiftBNRDetailViewController: UIViewController, UINavigationControllerDelegate, UIImagePickerControllerDelegate, UITextFieldDelegate {\n\n-- snip --\n\n    func textFieldShouldReturn(textField: UITextField) {\n        textField.resignFirstResponder()\n    }\n\n    @IBAction func backgroundTapped(sender : AnyObject) {\n        self.view.endEditing(true)\n    }\n",
+          "sha256": "cb5ec9fc5302738f07583a1f3745fdb132ffb6c6fcee1e6b0b62a0ff683e84c5"
+        }
+      ]
+    },
+    {
+      "path": "/blog/2014/07/03/chapter-12-touch-events-and-uiresponder-part1/",
+      "url": "http://takaakik.github.io/blog/2014/07/03/chapter-12-touch-events-and-uiresponder-part1/",
+      "title": "Chapter 12 Touch Events and UIResponder Part1",
+      "published_at": "2014-07-03T18:38:47+09:00",
+      "blocks": [
+        {
+          "index": 1,
+          "html_class": "objective-c",
+          "content": "import UIKit\n\nclass SwiftBNRLine: NSObject {\n    var begin: CGPoint = CGPoint()\n    var end: CGPoint = CGPoint()\n}\n",
+          "sha256": "2605d13d5f534dd2adc55e9d93cbada0e8a1ee349423db6874d289d892b584d6"
+        },
+        {
+          "index": 2,
+          "html_class": "objective-c",
+          "content": "import UIKit\n\nclass SwiftBNRDrawView: UIView {\n    var currentLine: SwiftBNRLine?\n    var finishedLines: Array<SwiftBNRLine> = SwiftBNRLine[]()\n\n    init(frame: CGRect) {\n        super.init(frame: frame)\n        self.backgroundColor = UIColor.grayColor()\n    }\n\n    func strokeLine(line: SwiftBNRLine) {\n        var bp = UIBezierPath()\n        bp.lineWidth  = 10\n        bp.lineCapStyle = kCGLineCapRound\n\n        bp.moveToPoint(line.begin)\n        bp.addLineToPoint(line.end)\n        bp.stroke()\n    }\n\n    override func drawRect(rect: CGRect) {\n        UIColor.blackColor().set()\n        for line in self.finishedLines {\n            strokeLine(line)\n        }\n\n        if self.currentLine {\n            UIColor.redColor().set()\n            strokeLine(self.currentLine!)\n        }\n    }\n\n    override func touchesBegan(touches: NSSet!, withEvent event: UIEvent!) {\n        var t = touches.anyObject() as UITouch\n        var location: CGPoint = t.locationInView(self)\n\n        if !self.currentLine {\n            self.currentLine = SwiftBNRLine()\n        }\n\n        self.currentLine!.begin = location\n        self.currentLine!.end = location\n\n        self.setNeedsDisplay()\n    }\n\n    override func touchesMoved(touches: NSSet!, withEvent event: UIEvent!) {\n        var t = touches.anyObject() as UITouch\n        var location: CGPoint = t.locationInView(self)\n\n        self.currentLine!.end = location\n\n        self.setNeedsDisplay()\n    }\n\n    override func touchesEnded(touches: NSSet!, withEvent event: UIEvent!) {\n        self.finishedLines.append(self.currentLine!)\n\n        self.currentLine = nil\n\n        self.setNeedsDisplay()\n    }\n}\n",
+          "sha256": "ba8435f5ab706dcc3b2517342b72996422378f332d65554440f5f9dcb0835f3d"
+        },
+        {
+          "index": 3,
+          "html_class": "objective-c",
+          "content": "import UIKit\n\nclass SwiftBNRDrawViewController: UIViewController {\n\n    override func loadView() {\n        self.view = SwiftBNRDrawView(frame: CGRectZero)\n    }\n}\n",
+          "sha256": "51f1f1c5c8892b0de45f4c4a158a9ed068a751a196b828dcbb10162a5dd2b8cf"
+        },
+        {
+          "index": 4,
+          "html_class": "objective-c",
+          "content": "import UIKit\n\n@UIApplicationMain\nclass AppDelegate: UIResponder, UIApplicationDelegate {\n\n    var window: UIWindow?\n\n\n    func application(application: UIApplication, didFinishLaunchingWithOptions launchOptions: NSDictionary?) -> Bool {\n        self.window = UIWindow(frame: UIScreen.mainScreen().bounds)\n        // Override point for customization after application launch.\n\n        let dvc = SwiftBNRDrawViewController()\n        self.window!.rootViewController = dvc\n\n        self.window!.backgroundColor = UIColor.whiteColor()\n        self.window!.makeKeyAndVisible()\n        return true\n    }\n}\n",
+          "sha256": "cb9e530aa3c85f246a5127e743a10d613e96a05b53f70093297dede644eabea6"
+        }
+      ]
+    },
+    {
+      "path": "/blog/2014/07/07/chapter-12-touch-events-and-uiresponder-part2/",
+      "url": "http://takaakik.github.io/blog/2014/07/07/chapter-12-touch-events-and-uiresponder-part2/",
+      "title": "Chapter 12 Touch Events and UIResponder Part2",
+      "published_at": "2014-07-07T14:18:48+09:00",
+      "blocks": [
+        {
+          "index": 1,
+          "html_class": "objective-c",
+          "content": "import UIKit\n\nclass SwiftBNRDrawView: UIView {\n    var linesInProgress: Dictionary<NSValue, SwiftBNRLine> = Dictionary()\n    var finishedLines: Array<SwiftBNRLine> = SwiftBNRLine[]()\n\n    init(frame: CGRect) {\n        super.init(frame: frame)\n        self.backgroundColor = UIColor.grayColor()\n        self.multipleTouchEnabled = true\n    }\n\n    func strokeLine(line: SwiftBNRLine) {\n        var bp = UIBezierPath()\n        bp.lineWidth  = 10\n        bp.lineCapStyle = kCGLineCapRound\n\n        bp.moveToPoint(line.begin)\n        bp.addLineToPoint(line.end)\n        bp.stroke()\n    }\n\n    override func drawRect(rect: CGRect) {\n        UIColor.blackColor().set()\n        for line in self.finishedLines {\n            strokeLine(line)\n        }\n\n        UIColor.redColor().set()\n        for line in self.linesInProgress.values {\n            strokeLine(line)\n        }\n    }\n\n    override func touchesBegan(touches: NSSet!, withEvent event: UIEvent!) {\n        println(\"DrawView: touchesBegan\")\n\n        for t in touches.allObjects as UITouch[] {\n            var location: CGPoint = t.locationInView(self)\n\n            var line = SwiftBNRLine()\n            line.begin = location\n            line.end = location\n\n            var key = NSValue(nonretainedObject: t)\n            self.linesInProgress[key] = line\n        }\n\n        self.setNeedsDisplay()\n    }\n\n    override func touchesMoved(touches: NSSet!, withEvent event: UIEvent!) {\n        println(\"DrawView: touchesMoved\")\n\n        for t in touches.allObjects as UITouch[] {\n            var key = NSValue(nonretainedObject: t)\n            var line = self.linesInProgress[key]\n\n            line!.end = t.locationInView(self)\n        }\n\n        self.setNeedsDisplay()\n    }\n\n    override func touchesEnded(touches: NSSet!, withEvent event: UIEvent!) {\n        println(\"DrawView: touchesEnded\")\n\n        for t in touches.allObjects as UITouch[] {\n            var key = NSValue(nonretainedObject: t)\n            var line = self.linesInProgress[key]\n\n            self.finishedLines.append(line!)\n            self.linesInProgress.removeValueForKey(key)\n        }\n\n        self.setNeedsDisplay()\n    }\n}\n",
+          "sha256": "66200c525b7dd52e23e6e7fd18ab2cf3ef5e5ccfe7b11d4eae5bdb85e018bb61"
+        }
+      ]
+    },
+    {
+      "path": "/blog/2014/07/08/chapter-13-uigesturerecognizer-and-uimenucontroller-part1/",
+      "url": "http://takaakik.github.io/blog/2014/07/08/chapter-13-uigesturerecognizer-and-uimenucontroller-part1/",
+      "title": "Chapter 13 UIGestureRecognizer and UIMenuController Part1",
+      "published_at": "2014-07-08T13:26:28+09:00",
+      "blocks": [
+        {
+          "index": 1,
+          "html_class": "objective-c",
+          "content": "import UIKit\n\nclass SwiftBNRDrawView: UIView {\n    var linesInProgress: Dictionary<NSValue, SwiftBNRLine> = Dictionary()\n    var finishedLines: Array<SwiftBNRLine> = SwiftBNRLine[]()\n\n    init(frame: CGRect) {\n        super.init(frame: frame)\n        self.backgroundColor = UIColor.grayColor()\n        self.multipleTouchEnabled = true\n\n        let doubleTapRecognizer = UITapGestureRecognizer(target: self, action: \"doubleTap:\");\n        doubleTapRecognizer.numberOfTapsRequired = 2\n        doubleTapRecognizer.delaysTouchesBegan = true\n\n        self.addGestureRecognizer(doubleTapRecognizer)\n    }\n\n-- snip --\n\n    func doubleTap(gestureRecognizer: UIGestureRecognizer) {\n        println(\"Recognized Double Tap\")\n\n        self.linesInProgress = [:]\n        self.finishedLines = []\n\n        self.setNeedsDisplay()\n    }\n}\n",
+          "sha256": "517e63cd3f0d9788662d6c4ce75c7f9d346315a8757d04d0dc18cf60b9da8a42"
+        }
+      ]
+    },
+    {
+      "path": "/blog/2014/07/10/chapter-13-uigesturerecognizer-and-uimenucontroller-part2/",
+      "url": "http://takaakik.github.io/blog/2014/07/10/chapter-13-uigesturerecognizer-and-uimenucontroller-part2/",
+      "title": "Chapter 13 UIGestureRecognizer and UIMenuController Part2",
+      "published_at": "2014-07-10T13:58:14+09:00",
+      "blocks": [
+        {
+          "index": 1,
+          "html_class": "objective-c",
+          "content": "import UIKit\n\nclass SwiftBNRDrawView: UIView {\n    var linesInProgress: Dictionary<NSValue, SwiftBNRLine> = Dictionary()\n    var finishedLines: Array<SwiftBNRLine> = SwiftBNRLine[]()\n    weak var selectedLine: SwiftBNRLine?\n\n    init(frame: CGRect) {\n        super.init(frame: frame)\n        self.backgroundColor = UIColor.grayColor()\n        self.multipleTouchEnabled = true\n\n        let doubleTapRecognizer = UITapGestureRecognizer(target: self, action: \"doubleTap:\")\n        doubleTapRecognizer.numberOfTapsRequired = 2\n        doubleTapRecognizer.delaysTouchesBegan = true\n        self.addGestureRecognizer(doubleTapRecognizer)\n\n        let tapRecognizer = UITapGestureRecognizer(target: self, action: \"tap:\")\n        tapRecognizer.delaysTouchesBegan = true\n        tapRecognizer.requireGestureRecognizerToFail(doubleTapRecognizer)\n        self.addGestureRecognizer(tapRecognizer)\n\n    }\n\n-- snip --\n\n    override func drawRect(rect: CGRect) {\n        UIColor.blackColor().set()\n        for line in self.finishedLines {\n            strokeLine(line)\n        }\n\n        UIColor.redColor().set()\n        for line in self.linesInProgress.values {\n            strokeLine(line)\n        }\n\n        if self.selectedLine {\n            UIColor.greenColor().set()\n            strokeLine(selectedLine!)\n        }\n    }\n\n-- snip --\n\n    func doubleTap(gr: UIGestureRecognizer) {\n        println(\"Recognized Double Tap\")\n\n        self.linesInProgress = [:]\n        self.finishedLines = []\n\n        // however set to weak ref, selectedLine does not disappear without a line below...\n        self.selectedLine = nil\n\n        self.setNeedsDisplay()\n    }\n\n    func tap(gr: UIGestureRecognizer) {\n        println(\"Recognized tap\")\n\n        let point = gr.locationInView(self)\n        self.selectedLine = lineAtPoint(point)\n\n        self.setNeedsDisplay()\n    }\n\n    func lineAtPoint(p: CGPoint) -> SwiftBNRLine? {\n        for l in self.finishedLines {\n            var start = l.begin;\n            var end = l.end;\n\n            for (var t = 0.0; t <= 1.0; t += 0.05) {\n                var x = Double(start.x) + Double(t) * (Double(end.x) - Double(start.x))\n                var y = Double(start.y) + Double(t) * (Double(end.y) - Double(start.y))\n\n                if (hypot(x - Double(p.x), y - Double(p.y)) < 20.0) {\n                    return l\n                }\n            }\n        }\n        return nil\n    }\n}\n",
+          "sha256": "283229cfd43700f0b05bb7ff1250a289a2240785ed259d60971306a82824972a"
+        }
+      ]
+    },
+    {
+      "path": "/blog/2014/07/11/chapter-13-uigesturerecognizer-and-uimenucontroller-part3/",
+      "url": "http://takaakik.github.io/blog/2014/07/11/chapter-13-uigesturerecognizer-and-uimenucontroller-part3/",
+      "title": "Chapter 13 UIGestureRecognizer and UIMenuController Part3",
+      "published_at": "2014-07-11T18:26:56+09:00",
+      "blocks": [
+        {
+          "index": 1,
+          "html_class": "objective-c",
+          "content": "import UIKit\n\nextension Array {\n    func indexOfObject(object : AnyObject) -> NSInteger\n    {\n        return (self as NSArray).indexOfObject(object)\n    }\n\n    mutating func removeObject(object : AnyObject)\n    {\n        let index = self.indexOfObject(object)\n        if (index != NSNotFound) {\n            self.removeAtIndex(index)\n        }\n    }\n}\n\nclass SwiftBNRDrawView: UIView {\n\n-- snip --\n\n    func tap(gr: UIGestureRecognizer) {\n        println(\"Recognized tap\")\n\n        let point = gr.locationInView(self)\n        self.selectedLine = lineAtPoint(point)\n\n        if (self.selectedLine) {\n            println(\"selectedLine found\")\n\n            self.becomeFirstResponder()\n\n            let menu = UIMenuController.sharedMenuController()\n\n            let deleteItem = UIMenuItem(title: \"Delete\", action: \"deleteLine:\")\n            menu.menuItems = [deleteItem]\n\n            menu.setTargetRect(CGRectMake(point.x, point.y, 2, 2), inView: self)\n            menu.setMenuVisible(true, animated: true)\n        } else {\n            println(\"selectedLine not found\")\n\n            UIMenuController.sharedMenuController().setMenuVisible(false, animated: true)\n        }\n\n        self.setNeedsDisplay()\n    }\n\n    override func canBecomeFirstResponder() -> Bool {\n        return true\n    }\n\n    func deleteLine(sender: AnyObject) {\n        println(\"deleteLine\")\n\n        self.finishedLines.removeObject(self.selectedLine!)\n        self.selectedLine = nil\n\n        self.setNeedsDisplay()\n    }\n}\n",
+          "sha256": "7379238ce735e5edf2ffdebe23ca4c117d55dec8478724985037a90e9c386ffe"
+        }
+      ]
+    },
+    {
+      "path": "/blog/2014/07/15/chapter-13-uigesturerecognizer-and-uimenucontroller-part4/",
+      "url": "http://takaakik.github.io/blog/2014/07/15/chapter-13-uigesturerecognizer-and-uimenucontroller-part4/",
+      "title": "Chapter 13 UIGestureRecognizer and UIMenuController Part4",
+      "published_at": "2014-07-15T13:26:59+09:00",
+      "blocks": [
+        {
+          "index": 1,
+          "html_class": "objective-c",
+          "content": "class SwiftBNRDrawView: UIView {\n    var linesInProgress: Dictionary<NSValue, SwiftBNRLine> = Dictionary()\n    var finishedLines: Array<SwiftBNRLine> = SwiftBNRLine[]()\n    weak var selectedLine: SwiftBNRLine?\n\n    init(frame: CGRect) {\n        super.init(frame: frame)\n        self.backgroundColor = UIColor.grayColor()\n        self.multipleTouchEnabled = true\n\n        let doubleTapRecognizer = UITapGestureRecognizer(target: self, action: \"doubleTap:\")\n        doubleTapRecognizer.numberOfTapsRequired = 2\n        doubleTapRecognizer.delaysTouchesBegan = true\n        self.addGestureRecognizer(doubleTapRecognizer)\n\n        let tapRecognizer = UITapGestureRecognizer(target: self, action: \"tap:\")\n        tapRecognizer.delaysTouchesBegan = true\n        tapRecognizer.requireGestureRecognizerToFail(doubleTapRecognizer)\n        self.addGestureRecognizer(tapRecognizer)\n\n        let pressRecognizer = UILongPressGestureRecognizer(target:self, action: \"longPress:\")\n        self.addGestureRecognizer(pressRecognizer)\n    }\n\n-- snip --\n\n    func longPress(gr: UIGestureRecognizer) {\n        if (gr.state == UIGestureRecognizerState.Began) {\n            let point = gr.locationInView(self)\n            self.selectedLine = lineAtPoint(point)\n\n            if (self.selectedLine) {\n                self.linesInProgress = [:]\n            }\n        } else if (gr.state == UIGestureRecognizerState.Ended) {\n            self.selectedLine = nil\n        }\n        self.setNeedsDisplay()\n    }\n}\n",
+          "sha256": "7327dc2127efb3e88440c0e24ce8a523f06230d147ae19ea6d6bcde3ac78f7ad"
+        }
+      ]
+    },
+    {
+      "path": "/blog/2014/07/15/chapter-13-uigesturerecognizer-and-uimenucontroller-part5/",
+      "url": "http://takaakik.github.io/blog/2014/07/15/chapter-13-uigesturerecognizer-and-uimenucontroller-part5/",
+      "title": "Chapter 13 UIGestureRecognizer and UIMenuController Part5",
+      "published_at": "2014-07-15T16:21:33+09:00",
+      "blocks": [
+        {
+          "index": 1,
+          "html_class": "objective-c",
+          "content": "class SwiftBNRDrawView: UIView, UIGestureRecognizerDelegate {\n    var moveRecognizer: UIPanGestureRecognizer = UIPanGestureRecognizer()\n    var linesInProgress: Dictionary<NSValue, SwiftBNRLine> = Dictionary()\n    var finishedLines: Array<SwiftBNRLine> = SwiftBNRLine[]()\n    weak var selectedLine: SwiftBNRLine?\n\n    init(frame: CGRect) {\n        super.init(frame: frame)\n        self.backgroundColor = UIColor.grayColor()\n        self.multipleTouchEnabled = true\n\n        let doubleTapRecognizer = UITapGestureRecognizer(target: self, action: \"doubleTap:\")\n        doubleTapRecognizer.numberOfTapsRequired = 2\n        doubleTapRecognizer.delaysTouchesBegan = true\n        self.addGestureRecognizer(doubleTapRecognizer)\n\n        let tapRecognizer = UITapGestureRecognizer(target: self, action: \"tap:\")\n        tapRecognizer.delaysTouchesBegan = true\n        tapRecognizer.requireGestureRecognizerToFail(doubleTapRecognizer)\n        self.addGestureRecognizer(tapRecognizer)\n\n        let pressRecognizer = UILongPressGestureRecognizer(target:self, action: \"longPress:\")\n        self.addGestureRecognizer(pressRecognizer)\n\n        self.moveRecognizer = UIPanGestureRecognizer(target: self, action: \"moveLine:\")\n        self.moveRecognizer.delegate = self;\n        self.moveRecognizer.cancelsTouchesInView = false;\n        self.addGestureRecognizer(self.moveRecognizer)\n    }\n\n    func gestureRecognizer(gestureRecognizer: UIGestureRecognizer!,\n        shouldRecognizeSimultaneouslyWithGestureRecognizer otherGestureRecognizer: UIGestureRecognizer!) -> Bool {\n        if (gestureRecognizer == self.moveRecognizer) {\n            return true\n        }\n        return false\n    }\n\n-- snip --\n\n    func moveLine(gr: UIPanGestureRecognizer) {\n        if (!self.selectedLine) {\n            return\n        }\n\n        if (gr.state == UIGestureRecognizerState.Changed) {\n            let translation = gr.translationInView(self)\n\n            var begin: CGPoint = self.selectedLine!.begin\n            var end: CGPoint = self.selectedLine!.end\n            begin.x += translation.x\n            begin.y += translation.y\n            end.x += translation.x\n            end.y += translation.y\n\n            self.selectedLine!.begin = begin\n            self.selectedLine!.end = end\n\n            self.setNeedsDisplay()\n\n            gr.setTranslation(CGPointZero, inView: self)\n        }\n    }\n}\n",
+          "sha256": "ce3610d80caad5f0ce4fc7ab1ca51d2bd4aa0033e5b4bed656ec3f26f2866be8"
+        }
+      ]
+    },
+    {
+      "path": "/blog/2014/07/17/chapter-14-debugging-tolles-part1/",
+      "url": "http://takaakik.github.io/blog/2014/07/17/chapter-14-debugging-tolles-part1/",
+      "title": "Chapter 14 Debugging Tolles Part1",
+      "published_at": "2014-07-17T18:36:55+09:00",
+      "blocks": []
+    }
+  ],
+  "images": [
+    {
+      "path": "/assets/jwplayer/glow/controlbar/background.png",
+      "bytes": 141,
+      "sha256": "665b822a570827437ca965533a5933fae63c96e25664ee0d54fa0842954b0c3c"
+    },
+    {
+      "path": "/assets/jwplayer/glow/controlbar/blankButton.png",
+      "bytes": 82,
+      "sha256": "00be0554ce94c1a89939abbc9bb18d39be143be7d316fb68bc88271618648875"
+    },
+    {
+      "path": "/assets/jwplayer/glow/controlbar/divider.png",
+      "bytes": 118,
+      "sha256": "140c2ffb79866c15c34daa4fa5d5c53714fc192323ca09263d34f748125554ba"
+    },
+    {
+      "path": "/assets/jwplayer/glow/controlbar/fullscreenButton.png",
+      "bytes": 203,
+      "sha256": "5d884ca0c4383a641064a1a3fe8dd5a71df3326b0594218a8b93efe3402917a3"
+    },
+    {
+      "path": "/assets/jwplayer/glow/controlbar/fullscreenButtonOver.png",
+      "bytes": 636,
+      "sha256": "8400455da3034489d04bf1f654bc4475750c7e527abe45014e08087229a2f435"
+    },
+    {
+      "path": "/assets/jwplayer/glow/controlbar/muteButton.png",
+      "bytes": 343,
+      "sha256": "ba9168b43807e31f429e7876fd041b2de30a07952e3d12690ee2ded0c1f5f3d9"
+    },
+    {
+      "path": "/assets/jwplayer/glow/controlbar/muteButtonOver.png",
+      "bytes": 835,
+      "sha256": "df2c556731ad2e97e44131bcf43675ea285750713854f9cf045dad46d50f975e"
+    },
+    {
+      "path": "/assets/jwplayer/glow/controlbar/normalscreenButton.png",
+      "bytes": 210,
+      "sha256": "1a6ce557f9f854e94f6f0cd8ed0904c1b2c1cbbb9ba107f12c7134b619f72e66"
+    },
+    {
+      "path": "/assets/jwplayer/glow/controlbar/normalscreenButtonOver.png",
+      "bytes": 664,
+      "sha256": "71b6208aa3835ce925aff5e867e47638483ecca4e8f1a5109d29b1420d11e939"
+    },
+    {
+      "path": "/assets/jwplayer/glow/controlbar/pauseButton.png",
+      "bytes": 170,
+      "sha256": "70792d31cc23cbca9bc50cc30973fcdca2c363fe097a963204aa1ff83f1a4660"
+    },
+    {
+      "path": "/assets/jwplayer/glow/controlbar/pauseButtonOver.png",
+      "bytes": 442,
+      "sha256": "dbf6f508bdf9938e6dff9f5cf1b675a9009b960cfa82e5e1e1818b8509dae675"
+    },
+    {
+      "path": "/assets/jwplayer/glow/controlbar/playButton.png",
+      "bytes": 251,
+      "sha256": "b18cc3cd720e71d3f199cb9b0c549eb6de6a030235bd83aaf0a28bce06cc2fe5"
+    },
+    {
+      "path": "/assets/jwplayer/glow/controlbar/playButtonOver.png",
+      "bytes": 553,
+      "sha256": "7c26a72ae759f5f8a2043a299b6d5790d5d59826e67ff99552c948711a8cb086"
+    },
+    {
+      "path": "/assets/jwplayer/glow/controlbar/timeSliderBuffer.png",
+      "bytes": 112,
+      "sha256": "9c1bd6ac03cbaca277173a539c0bd9c8a19aa40a9bc5f00bc825fa37925ecd75"
+    },
+    {
+      "path": "/assets/jwplayer/glow/controlbar/timeSliderCapLeft.png",
+      "bytes": 94,
+      "sha256": "c7f01e9581076ed4576e9b71d19c4888b3b486b6be809d27f00451367476c36e"
+    },
+    {
+      "path": "/assets/jwplayer/glow/controlbar/timeSliderCapRight.png",
+      "bytes": 103,
+      "sha256": "30626eca43f2899b1e1dc03cbcd03f73619ffa27160e471ab8c480b0e3a7915b"
+    },
+    {
+      "path": "/assets/jwplayer/glow/controlbar/timeSliderProgress.png",
+      "bytes": 114,
+      "sha256": "a4e3ca2ca8966ac5ce592ce07412ce53b785f08d53d447b26a851a6b222264ff"
+    },
+    {
+      "path": "/assets/jwplayer/glow/controlbar/timeSliderRail.png",
+      "bytes": 116,
+      "sha256": "23b5c7dd58a575b3cac83ba486fb04802b0c16d5a002e0c1a335a770fde6ba52"
+    },
+    {
+      "path": "/assets/jwplayer/glow/controlbar/unmuteButton.png",
+      "bytes": 264,
+      "sha256": "c0dd1a005658a2a7edfd619e8aec5e9753ebb03ae50351460eee46bcb5d921ba"
+    },
+    {
+      "path": "/assets/jwplayer/glow/controlbar/unmuteButtonOver.png",
+      "bytes": 649,
+      "sha256": "011559127100b99a9094e815826568c1e105eef52ce694bd744016074d5ca126"
+    },
+    {
+      "path": "/assets/jwplayer/glow/display/background.png",
+      "bytes": 686,
+      "sha256": "c6ad4d11d560191f3b4c330f7d88b9752dca97d15bbf3136ee572edbc23e9a0f"
+    },
+    {
+      "path": "/assets/jwplayer/glow/display/bufferIcon.png",
+      "bytes": 816,
+      "sha256": "3a382898687804350aad0e94fbc17a318b914ac8fb6b11471173393fb36acaca"
+    },
+    {
+      "path": "/assets/jwplayer/glow/display/muteIcon.png",
+      "bytes": 334,
+      "sha256": "3987abe0ed3d356efeb9d714eafc2934c92a55138dd5a5c1d8ba2b6dbcf20a74"
+    },
+    {
+      "path": "/assets/jwplayer/glow/display/playIcon.png",
+      "bytes": 465,
+      "sha256": "7c6d440f772511fc7f26da824ad0668120baa7118cba5d36076901c4f06ac2e4"
+    },
+    {
+      "path": "/assets/jwplayer/glow/dock/button.png",
+      "bytes": 686,
+      "sha256": "c6ad4d11d560191f3b4c330f7d88b9752dca97d15bbf3136ee572edbc23e9a0f"
+    },
+    {
+      "path": "/assets/jwplayer/glow/playlist/item.png",
+      "bytes": 172,
+      "sha256": "0b3a132b47f3628dd7fd583c233a1bceb782f13c9dcddecee5f36c38c4eacb7f"
+    },
+    {
+      "path": "/assets/jwplayer/glow/playlist/itemOver.png",
+      "bytes": 171,
+      "sha256": "179ed5ec5c0486d8a7523dd3f28eea23c9f46a643fa5e70e17624685d0e64bc3"
+    },
+    {
+      "path": "/assets/jwplayer/glow/playlist/sliderCapBottom.png",
+      "bytes": 108,
+      "sha256": "e0d9bc38fede5c2f901517091b0de6fcfdab6a4ee104a46b6611bfe43e56131e"
+    },
+    {
+      "path": "/assets/jwplayer/glow/playlist/sliderCapTop.png",
+      "bytes": 105,
+      "sha256": "cbcb6bd04bedec38e97b0d847c3cd1ad4b6b527388f4d8289090ddbc012fb54f"
+    },
+    {
+      "path": "/assets/jwplayer/glow/playlist/sliderRail.png",
+      "bytes": 100,
+      "sha256": "12075d328bc2f3a1f2cabc4b9338038f82319343e70fd356e987d8b4575c3419"
+    },
+    {
+      "path": "/assets/jwplayer/glow/playlist/sliderThumb.png",
+      "bytes": 97,
+      "sha256": "fc96c5ff84cd9df990dd21ce68bafe187b73d9a38e85cb9c2869810cff6de95c"
+    },
+    {
+      "path": "/assets/jwplayer/glow/sharing/embedIcon.png",
+      "bytes": 749,
+      "sha256": "ed3eff648ee4d1192c36d499af89550ca5bef10ef977e5a9dd00d0016241b768"
+    },
+    {
+      "path": "/assets/jwplayer/glow/sharing/embedScreen.png",
+      "bytes": 2579,
+      "sha256": "bd5c84407a6d964770dd559d53042cc9011424f3bfe6382bc40700a2f4169936"
+    },
+    {
+      "path": "/assets/jwplayer/glow/sharing/shareIcon.png",
+      "bytes": 589,
+      "sha256": "6430e255028fc71fbb2dd6e4a672cbb3a85d842dff298409f1c78e728b85a191"
+    },
+    {
+      "path": "/assets/jwplayer/glow/sharing/shareScreen.png",
+      "bytes": 4576,
+      "sha256": "f8f17733d428063967762b704e023839984990d28df0d4ebe34468f34a490a6b"
+    },
+    {
+      "path": "/favicon.png",
+      "bytes": 400,
+      "sha256": "5744080a1cb671b9d3118fb32a9581fc19fc3b964b7fc14b93024b9bd192b029"
+    },
+    {
+      "path": "/images/bird_32_gray.png",
+      "bytes": 1376,
+      "sha256": "1522b5bfb760b2fc3178caf18894fe3f7560d4db41392ae906b9c8bca6e69b18"
+    },
+    {
+      "path": "/images/bird_32_gray_fail.png",
+      "bytes": 615,
+      "sha256": "5eee580731d055bdc07f1f019b94410ab489dbf261f19b04b67452755b29b590"
+    },
+    {
+      "path": "/images/code_bg.png",
+      "bytes": 239,
+      "sha256": "e387624162b119371814ddd9002dac30512664fd43774e5cc1c98f46ef8ed83d"
+    },
+    {
+      "path": "/images/dotted-border.png",
+      "bytes": 99,
+      "sha256": "00e9749b0c80174d5cc5e743710c37e3aa639fd17f2030cb9b8b199ca3bada68"
+    },
+    {
+      "path": "/images/dp.jpg",
+      "bytes": 12587,
+      "sha256": "ec509532632fb9d4d8b1d998f4e31f161c12ebee5c300ba2010167877cc94350"
+    },
+    {
+      "path": "/images/email.png",
+      "bytes": 301,
+      "sha256": "9915acf54078d7d5329be6b9326fbec6bcd8f0a3bc3da85fd65a59a278d7fd65"
+    },
+    {
+      "path": "/images/line-tile.png",
+      "bytes": 636,
+      "sha256": "800e5f6d9be9d67dec3206a7106ed7be09257c24240bda8ebfcc84681ba74290"
+    },
+    {
+      "path": "/images/loading_gray.gif",
+      "bytes": 8787,
+      "sha256": "206cb5c789aa7f3ccbc3ceceed44e9cd03f31d8611a4ec7776540dbd7a4309e7"
+    },
+    {
+      "path": "/images/loading_pacman.gif",
+      "bytes": 1928,
+      "sha256": "d49ec60e0cd6a471362eda652c138da98323ebaac7e50a28752fcd7446647bab"
+    },
+    {
+      "path": "/images/noise.png",
+      "bytes": 17742,
+      "sha256": "4ed23eedcffab565677aac0e6a13aa69b5a86b9bbb154a2be0018f2d23a308df"
+    },
+    {
+      "path": "/images/rss.png",
+      "bytes": 490,
+      "sha256": "2d0fd9132cd69b98f37a92525d0151e1dab2144886e0aea942adb8ede4b39ff8"
+    },
+    {
+      "path": "/images/search.png",
+      "bytes": 333,
+      "sha256": "9ccbe85908746abb9b510675f3e5a020f6199244dca92c15fa1be9d6323308e5"
+    },
+    {
+      "path": "/images/social/coderwall.png",
+      "bytes": 523,
+      "sha256": "c96a649ab3ae89ca9e5ed1ebe15d1dfe00423ba0e6bc1ea0804734704486abbd"
+    },
+    {
+      "path": "/images/social/delicious.png",
+      "bytes": 362,
+      "sha256": "304abf608c43595007b3c4faef69a5c9a4d48c3dfa0c2c0a18bb90fdc72f4366"
+    },
+    {
+      "path": "/images/social/facebook.png",
+      "bytes": 577,
+      "sha256": "a38e9d60cb9d7aafbe701d3bb79b4e8f0261091970e9ff553ca8c6c83ed3a2e0"
+    },
+    {
+      "path": "/images/social/flickr.png",
+      "bytes": 316,
+      "sha256": "f1307fa49ba72f335220ac77d4a8212ae3a5e1ac8006e6bf90bf49ad9345ca20"
+    },
+    {
+      "path": "/images/social/github.png",
+      "bytes": 784,
+      "sha256": "58ab3a44fbe79b2b0e96a7e32b5abc7c916521b9bab6d079d36ef6a078410ca3"
+    },
+    {
+      "path": "/images/social/google.png",
+      "bytes": 778,
+      "sha256": "97bb3c524d468653e16414f39b6df8681ecd598d91fc84c2d34672ad10a885b4"
+    },
+    {
+      "path": "/images/social/linkedin.png",
+      "bytes": 717,
+      "sha256": "0eac15f973b80d34553fbb1ba6578ba104f1dbcd7f0ea78ce8bf56ac48f1fd38"
+    },
+    {
+      "path": "/images/social/pinboard.png",
+      "bytes": 622,
+      "sha256": "989d9d64edafa7bee18e0d13225da4b4f3bef1ea374186fba272b857305eb1aa"
+    },
+    {
+      "path": "/images/social/pinterest.png",
+      "bytes": 859,
+      "sha256": "6d69f152d4be7f3493f1e20d6dcd38829cbafb14bcb6c90621e88aa22a2c0766"
+    },
+    {
+      "path": "/images/social/rss.png",
+      "bytes": 836,
+      "sha256": "36644348b036c1adb2f2c582e1cf2b1fb4dfd0e5f6f0dfb2575a17fee4021c4d"
+    },
+    {
+      "path": "/images/social/twitter.png",
+      "bytes": 457,
+      "sha256": "93f6d92c2024003a6a882235c28e4f1d88c68429e2cdf52236b2c1ca296127bb"
+    }
+  ]
+}

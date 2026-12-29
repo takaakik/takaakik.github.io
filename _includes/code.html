@@ -1,0 +1,13 @@
+{% comment %}Wrap rendered pre elements in the original Octopress gutter. Keep code bytes intact.{% endcomment %}
+{% capture newline %}
+{% endcapture %}
+{% assign sections = include.body | split: '<pre' %}
+{{ sections.first }}{% for section in sections offset:1 -%}
+  {% assign parts = section | split: '</pre>' %}
+  {% assign snippet = parts.first | prepend: '<pre' | append: '</pre>' %}
+  {% assign lines = snippet | strip_html | split: newline | size %}
+  <figure class="code"><div class="highlight"><table role="presentation"><tr>
+    <td aria-hidden="true" class="gutter"><pre class="line-numbers">{% for n in (1..lines) %}{{ n }}{% unless forloop.last %}{{ newline }}{% endunless %}{% endfor %}</pre></td>
+    <td class="code">{{ snippet }}</td>
+  </tr></table></div></figure>{{ parts[1] }}
+{%- endfor %}

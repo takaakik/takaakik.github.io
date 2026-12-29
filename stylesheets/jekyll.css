@@ -1,0 +1,6 @@
+/* Keep the original menu styling with a native disclosure control. */
+#mobile-nav summary { display: block; list-style: none; }
+#mobile-nav summary::-webkit-details-marker { display: none; }
+#mobile-nav details[open] .container { display: block; }
+figure.code .line-numbers { user-select: none; }
+figure.code td { vertical-align: top; }

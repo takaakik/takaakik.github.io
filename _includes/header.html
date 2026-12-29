@@ -1,0 +1,16 @@
+<header id="header" class="inner">
+  <h1><a href="{{ '/' | relative_url }}">{{ site.title | escape }}</a></h1>
+  <span class="tagline">{{ site.description | escape }}</span>
+  {% capture links %}<ul>
+    <li><a href="{{ '/about/' | relative_url }}">About</a></li>
+    <li><a href="{{ '/archives/' | relative_url }}">Archives</a></li>
+    <li><a href="{{ '/contact/' | relative_url }}">Contact</a></li>
+  </ul>{% endcapture %}
+  <nav id="main-nav">{{ links }}</nav>
+  <nav id="mobile-nav">
+    <details class="alignleft menu">
+      <summary class="button">Menu</summary>
+      <div class="container">{{ links }}</div>
+    </details>
+  </nav>
+</header>

@@ -1,0 +1,14 @@
+---
+layout: default
+---
+{% assign years = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+{% for year in years %}
+<section class="archives"><h2>{{ year.name }}</h2>
+  {% for post in year.items %}
+  <article lang="{{ post.lang | default: site.lang | escape }}">
+    <h3><a href="{{ post.url | relative_url }}">{{ site.data.archive_titles[post.url] | default: post.title | escape }}</a></h3>
+    <div class="meta"><span class="date">{{ post.date | date: "%b %-d" }}</span></div>
+  </article>
+  {% endfor %}
+</section>
+{% endfor %}

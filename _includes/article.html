@@ -1,0 +1,17 @@
+{% assign item = include.item %}
+<article class="post" lang="{{ item.lang | default: site.lang | escape }}">
+  <header>
+    <h2 class="title">{% if include.list %}<a href="{{ item.url | relative_url }}">{% endif %}{{ item.title | escape }}{% if include.list %}</a>{% endif %}</h2>
+    <div class="meta date">
+      {%- assign day = item.date | date: "%-d" -%}
+      {%- case day -%}
+        {%- when "1", "21", "31" -%}{% assign suffix = "st" %}
+        {%- when "2", "22" -%}{% assign suffix = "nd" %}
+        {%- when "3", "23" -%}{% assign suffix = "rd" %}
+        {%- else -%}{% assign suffix = "th" %}
+      {%- endcase -%}
+      <time datetime="{{ item.date | date_to_xmlschema }}">{{ item.date | date: "%b %-d" }}<span>{{ suffix }}</span>, {{ item.date | date: "%Y" }}</time>
+    </div>
+  </header>
+  <div class="entry-content">{% include code.html body=include.body %}</div>
+</article>

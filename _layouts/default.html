@@ -4,7 +4,8 @@
   {% include head.html %}
 </head>
 <body>
-  <header><a href="{{ '/' | relative_url }}">{{ site.title | escape }}</a></header>
-  <main>{{ content }}</main>
+  {% include header.html %}
+  <div id="content" class="inner">{{ content }}</div>
+  {% include footer.html %}
 </body>
 </html>

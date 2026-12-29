@@ -18,7 +18,7 @@ In AppDelegate.m, you need to write to ask the user for the permission
 
 <a href="http://stackoverflow.com/questions/24006998/implicit-conversion-of-unsigned-long-uiusernotificationsettings-is-disallow]">implicit conversion of ‘unsigned long ‘UIUserNotificationSettings *’ is disallowed with arc</a>
 
-```objective-c
+```objc
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
     self.window = [[UIWindow alloc] initWithFrame:[[UIScreen mainScreen] bounds]];
 

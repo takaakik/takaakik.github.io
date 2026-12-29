@@ -1,0 +1,25 @@
+title: GIGO
+description: Garbage in, garbage out.
+author: Takaaki Kawakami
+url: https://takaakik.github.io
+baseurl: ""
+repository: takaakik/takaakik.github.io
+timezone: Asia/Tokyo
+encoding: utf-8
+lang: en
+permalink: /blog/:year/:month/:day/:title/
+markdown: kramdown
+highlighter: rouge
+kramdown:
+  input: GFM
+  hard_wrap: false
+  syntax_highlighter: rouge
+exclude:
+  # Keep the original article HTML in Git, outside Jekyll's input.
+  - blog/2014
+  - _migration
+  - tools
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - .bundle

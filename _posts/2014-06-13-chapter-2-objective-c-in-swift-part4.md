@@ -47,6 +47,6 @@ class SwiftBNRItem: NSObject {
 Getting a random alphabet character in Swift was a difficult part and a slightly off topic. There is some discussions here
 [Get nth character of a string in Swift programming language](http://stackoverflow.com/questions/24092884/get-nth-character-of-a-string-in-swift-programming-language). I think there should be a better and easier way then extending String class, but in objective-C…
 
-```objective-c
+```objc
 'A' + arc4random() % 26
 ```

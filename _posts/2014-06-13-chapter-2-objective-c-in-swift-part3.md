@@ -12,7 +12,7 @@ In Swift, if “Target Membership” is set to the same project, importing is un
 
 main.m
 
-```objective-c
+```objc
 #import <Foundation/Foundation.h>
 #import "BNRItem.h"
 

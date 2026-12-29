@@ -53,7 +53,7 @@ def language(code):
     if start.startswith(("Backpack ()", "Constructing Backpack", "'NSNumber'", "2014-06-19 ")):
         return "text"
     if start.startswith(("#import", "'A' + arc4random", "- (BOOL)")):
-        return "objective-c"
+        return "objc"
     if start.startswith("<?php"):
         return "php"
     if start.startswith(("class ", "import ", "extension ", "SwiftBNRItem.swift", "var ", "let ")):

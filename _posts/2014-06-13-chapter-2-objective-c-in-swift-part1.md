@@ -12,7 +12,7 @@ Array handling
 
 Objective-C code
 
-```objective-c
+```objc
 #import <Foundation/Foundation.h>
 
 int main(int argc, const char * argv[]) {

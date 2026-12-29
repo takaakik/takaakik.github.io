@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="{{ page.lang | default: site.lang | escape }}">
+<head>
+  {% include head.html %}
+</head>
+<body>
+  <header><a href="{{ '/' | relative_url }}">{{ site.title | escape }}</a></header>
+  <main>{{ content }}</main>
+</body>
+</html>

@@ -1,0 +1,49 @@
+{
+  "browser": "Google Chrome 159.0.8154.113 headless",
+  "device_scale_factor": 1,
+  "capture": "top viewport, desktop browser resized, local static files, external DNS blocked",
+  "screenshots": [
+    {
+      "path": "/",
+      "file": "home-1440.png",
+      "width": 1440,
+      "height": 900,
+      "sha256": "7c44b5f559d98e471f996730bf301962ad9c9d5b8ed1eeae91d6c4b153fbc32b"
+    },
+    {
+      "path": "/",
+      "file": "home-390.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "b1b20a34ed3dadd41e343dd955b4d308ba6e5449d0adce4e0d953642fbd95c60"
+    },
+    {
+      "path": "/archives/",
+      "file": "archives-1440.png",
+      "width": 1440,
+      "height": 900,
+      "sha256": "8d8fb153396ee20a3e0ef43b7d193368c051280ea3ba46fda4b6072b59516a41"
+    },
+    {
+      "path": "/archives/",
+      "file": "archives-390.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "49b4a6ea688bd77b502721de4a540bef14b43f10768e49edb81ae4f89e9e18d9"
+    },
+    {
+      "path": "/blog/2014/07/03/chapter-12-touch-events-and-uiresponder-part1/",
+      "file": "post-1440.png",
+      "width": 1440,
+      "height": 900,
+      "sha256": "c79b780543250cb76d54d991b8385e42d6e0e318c19c176209d8534165e208c1"
+    },
+    {
+      "path": "/blog/2014/07/03/chapter-12-touch-events-and-uiresponder-part1/",
+      "file": "post-390.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "aa916e3699457d3736807813a11e486514aa6e48ec149e10f83fc30e1be7c74e"
+    }
+  ]
+}

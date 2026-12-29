@@ -8,6 +8,8 @@ timezone: Asia/Tokyo
 encoding: utf-8
 lang: en
 permalink: /blog/:year/:month/:day/:title/
+theme: null
+future: false
 markdown: kramdown
 highlighter: rouge
 kramdown:
@@ -26,6 +28,12 @@ exclude:
   - blog/page
   - javascripts
   - assets/jwplayer/player.swf
+  - assets/jwplayer/glow/glow.xml
+  - stylesheets/default.css
+  - stylesheets/main.css
+  - stylesheets/syntax.css
+  - README.md
+  - .github
 plugins:
   - jekyll-paginate
 paginate: 10

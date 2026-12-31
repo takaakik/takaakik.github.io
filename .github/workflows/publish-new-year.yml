@@ -1,10 +1,12 @@
-name: Publish New Year Post
+name: Deploy GIGO
 
 on:
+  push:
+    branches:
+      - master
   workflow_dispatch:
   schedule:
-    # 2027-01-01 00:05 JST
-    # = 2026-12-31 15:05 UTC
+    # 2027-01-01 00:05 JST = 2026-12-31 15:05 UTC
     - cron: '5 15 31 12 *'
 
 permissions:
@@ -17,7 +19,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  publish:
+  deploy:
     runs-on: ubuntu-latest
 
     environment:
@@ -25,41 +27,49 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
-      - name: Check publication date
+      - name: Check scheduled deployment date
         id: date_check
         shell: bash
         run: |
-          TODAY=$(TZ=Asia/Tokyo date +%Y-%m-%d)
-          if [[ "$TODAY" != "2027-01-01" ]]; then
-            echo "Not publication day: $TODAY"
-            echo "publish=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "publish=true" >> "$GITHUB_OUTPUT"
+          if [[ "${{ github.event_name }}" == "schedule" ]]; then
+            TODAY=$(TZ=Asia/Tokyo date +%Y-%m-%d)
+            if [[ "$TODAY" != "2027-01-01" ]]; then
+              echo "deploy=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
           fi
+          echo "deploy=true" >> "$GITHUB_OUTPUT"
 
       - uses: actions/checkout@v4
-        if: steps.date_check.outputs.publish == 'true'
+        if: steps.date_check.outputs.deploy == 'true'
 
       - uses: ruby/setup-ruby@v1
-        if: steps.date_check.outputs.publish == 'true'
+        if: steps.date_check.outputs.deploy == 'true'
         with:
           ruby-version: '3.3'
           bundler: '4.1.4'
           bundler-cache: true
 
+      - name: Validate site
+        if: steps.date_check.outputs.deploy == 'true'
+        run: tools/check
+
       - name: Build Jekyll
-        if: steps.date_check.outputs.publish == 'true'
+        if: steps.date_check.outputs.deploy == 'true'
+        env:
+          JEKYLL_ENV: production
+          TZ: Asia/Tokyo
         run: bundle exec jekyll build
 
       - uses: actions/configure-pages@v5
-        if: steps.date_check.outputs.publish == 'true'
+        if: steps.date_check.outputs.deploy == 'true'
 
       - uses: actions/upload-pages-artifact@v3
-        if: steps.date_check.outputs.publish == 'true'
+        if: steps.date_check.outputs.deploy == 'true'
         with:
           path: _site
 
       - name: Deploy to GitHub Pages
         id: deployment
-        if: steps.date_check.outputs.publish == 'true'
+        if: steps.date_check.outputs.deploy == 'true'
         uses: actions/deploy-pages@v4

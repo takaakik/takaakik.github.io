@@ -1,0 +1,65 @@
+name: Publish New Year Post
+
+on:
+  workflow_dispatch:
+  schedule:
+    # 2027-01-01 00:05 JST
+    # = 2026-12-31 15:05 UTC
+    - cron: '5 15 31 12 *'
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Check publication date
+        id: date_check
+        shell: bash
+        run: |
+          TODAY=$(TZ=Asia/Tokyo date +%Y-%m-%d)
+          if [[ "$TODAY" != "2027-01-01" ]]; then
+            echo "Not publication day: $TODAY"
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.date_check.outputs.publish == 'true'
+
+      - uses: ruby/setup-ruby@v1
+        if: steps.date_check.outputs.publish == 'true'
+        with:
+          ruby-version: '3.3'
+          bundler: '4.1.4'
+          bundler-cache: true
+
+      - name: Build Jekyll
+        if: steps.date_check.outputs.publish == 'true'
+        run: bundle exec jekyll build
+
+      - uses: actions/configure-pages@v5
+        if: steps.date_check.outputs.publish == 'true'
+
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.date_check.outputs.publish == 'true'
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        if: steps.date_check.outputs.publish == 'true'
+        uses: actions/deploy-pages@v4
